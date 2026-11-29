@@ -30,7 +30,7 @@ from chart import SIGNS
 
 YEAR = int(os.environ.get("MIRASTELA_SEO_YEAR", "2027"))
 OUT = Path(os.environ.get("MIRASTELA_SEO_DIR", Path(__file__).resolve().parent.parent / "web/src/data/seo"))
-KINDS = ("year", "signs", "compat", "love", "work", "friend")
+KINDS = ("year", "signs", "compat", "love", "work", "friend", "months")
 PAIR_KINDS = ("compat", "friend")
 
 ELEMENT = ["fire", "earth", "air", "water"] * 3
@@ -66,11 +66,12 @@ SCHEMAS = {
     "love": _s(["summary", "overview", "single", "couple", "periods", "advice"] + FAQ_KEYS),
     "work": _s(["summary", "overview", "career", "money", "periods", "advice"] + FAQ_KEYS),
     "friend": _s(["summary", "overall", "strengths", "challenges", "tips"] + FAQ_KEYS),
+    "months": _s([f"m{n}" for n in range(1, 13)]),  # a section of the yearly page, no FAQ
 }
 TEXT_KEYS = {k: [x for x in v["required"] if x not in FAQ_KEYS] for k, v in SCHEMAS.items()}
 # Minimum length (characters) of the longest fields, so a lazy or cut-off answer is retried.
 MIN_LEN = {"year": ("overview", 600), "signs": ("personality", 600), "compat": ("overall", 500),
-           "love": ("overview", 500), "work": ("overview", 500), "friend": ("overall", 500)}
+           "love": ("overview", 500), "work": ("overview", 500), "friend": ("overall", 500), "months": ("m1", 250)}
 
 COMMON = """Write entirely in {language} with its correct alphabet and all diacritics, addressing the reader informally ({address}).
 Use exactly this vocabulary for signs: {signs}.
@@ -110,6 +111,18 @@ Fields:
 - advice: 2 or 3 sentences.
 - q1/a1, q2/a2, q3/a3: 3 short questions people search for about this sign (dates, best match, character, element), each answered in 2 or 3 sentences. The Sun is in {report.SIGNS_EN[i]} roughly {_dates(i)} (exact dates shift by a day in some years).
 Mention once, naturally, that the Sun sign is only one part of the birth chart, and that the Moon sign and Ascendant (which need the birth time and place) complete the picture.
+Sign facts: {sign_facts(i)}
+"""
+    if kind == "months":
+        i = item
+        return f"""Task: {YEAR} month by month for {report.SIGNS_EN[i]}, a section of the yearly horoscope page for this sign.
+{head}
+Fields m1 to m12 (January to December): one paragraph each, 70 to 100 words, about what that month brings for this sign:
+the main theme of the month, where to put energy and what to be careful with. Mention the exact dates of the month's key events
+(sign changes, Mercury retrogrades, eclipses) written out in {report.LANG_NAME[lang]}. Do not start with the month's name
+(it is shown as a heading) and vary how the paragraphs begin. Each month must say something different.
+Base everything on these computed facts and the areas of life given for each (never invent other positions or dates):
+{yearsky.month_text(_year_facts(), i)}
 Sign facts: {sign_facts(i)}
 """
     if kind in ("love", "work"):
@@ -214,7 +227,7 @@ def check(kind: str, lang: str, out) -> tuple[dict | None, str | None]:
             return None, f"missing {k}"
     faq = [{"q": str(out.get(f"q{n}", "")).strip(), "a": str(out.get(f"a{n}", "")).strip()} for n in (1, 2, 3)]
     faq = [f for f in faq if len(f["q"]) > 5 and len(f["a"]) > 20]
-    if len(faq) < 2:
+    if len(faq) < 2 and kind != "months":
         return None, "faq"
     field, n = MIN_LEN[kind]
     if len(out[field]) < n:

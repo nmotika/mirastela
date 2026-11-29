@@ -15,6 +15,16 @@ for (const [path, data] of Object.entries(files)) {
   const m = /seo\/(year|signs|compat|love|work|friend)\/([a-z]{2})\.json$/.exec(path);
   if (m) DATA[m[1] as Kind][m[2] as Lang] = data;
 }
+// Month-by-month texts: a section of the yearly page (m1..m12), not pages of their own.
+const MONTHS: Partial<Record<Lang, Record<string, Page>>> = {};
+for (const [path, data] of Object.entries(files)) {
+  const m = /seo\/months\/([a-z]{2})\.json$/.exec(path);
+  if (m) MONTHS[m[1] as Lang] = data;
+}
+export function monthTexts(lang: Lang, key: string): string[] {
+  const p = MONTHS[lang]?.[key];
+  return p ? [...Array(12).keys()].map((n) => p[`m${n + 1}`] || '') : [];
+}
 
 export function page(kind: Kind, lang: Lang, key: string): Page | undefined {
   return DATA[kind][lang]?.[key];

@@ -6,7 +6,7 @@ type Ecl = 'total solar eclipse' | 'annular solar eclipse' | 'partial solar ecli
   | 'total lunar eclipse' | 'partial lunar eclipse' | 'penumbral lunar eclipse';
 
 export interface Trust {
-  slug: string; nav: string; title: string; desc: string; byline: string;
+  slug: string; nav: string; title: string; desc: string; byline: string; monthsH: string;
   table: { h: string; cols: [string, string, string]; wholeYear: string; note: string; retro: string; areas: string[]; ecl: Record<Ecl, string> };
 }
 
@@ -17,6 +17,7 @@ const ecl = (a: string[]): Record<Ecl, string> => ({
 
 export const TRUST: Record<Lang, Trust> = {
   hr: {
+    monthsH: '{sign}: 2027. mjesec po mjesec',
     slug: 'kako-radimo', nav: 'Kako radimo', title: 'Kako radimo: izračun i nastanak tekstova · Mirastela',
     desc: 'Kako Mirastela izračunava položaje planeta i kako nastaju horoskopi i opisi na stranici.',
     byline: 'Izračunato iz astronomskih efemerida · Kako radimo',
@@ -29,6 +30,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   en: {
+    monthsH: '{sign}: 2027 month by month',
     slug: 'how-we-work', nav: 'How we work', title: 'How we work: calculations and texts · Mirastela',
     desc: 'How Mirastela calculates planetary positions and how the horoscopes and descriptions on the site are written.',
     byline: 'Calculated from astronomical ephemerides · How we work',
@@ -41,6 +43,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   pl: {
+    monthsH: '{sign}: 2027 miesiąc po miesiącu',
     slug: 'jak-pracujemy', nav: 'Jak pracujemy', title: 'Jak pracujemy: obliczenia i teksty · Mirastela',
     desc: 'Jak Mirastela oblicza położenie planet i jak powstają horoskopy oraz opisy na stronie.',
     byline: 'Obliczone na podstawie efemeryd astronomicznych · Jak pracujemy',
@@ -53,6 +56,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   sl: {
+    monthsH: '{sign}: 2027 mesec za mesecem',
     slug: 'kako-delamo', nav: 'Kako delamo', title: 'Kako delamo: izračuni in besedila · Mirastela',
     desc: 'Kako Mirastela izračuna položaje planetov in kako nastanejo horoskopi ter opisi na strani.',
     byline: 'Izračunano iz astronomskih efemerid · Kako delamo',
@@ -65,6 +69,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   ro: {
+    monthsH: '{sign}: 2027 lună de lună',
     slug: 'cum-lucram', nav: 'Cum lucrăm', title: 'Cum lucrăm: calcule și texte · Mirastela',
     desc: 'Cum calculează Mirastela pozițiile planetelor și cum sunt scrise horoscoapele și descrierile de pe site.',
     byline: 'Calculat din efemeride astronomice · Cum lucrăm',
@@ -77,6 +82,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   cs: {
+    monthsH: '{sign}: 2027 měsíc po měsíci',
     slug: 'jak-pracujeme', nav: 'Jak pracujeme', title: 'Jak pracujeme: výpočty a texty · Mirastela',
     desc: 'Jak Mirastela počítá polohy planet a jak vznikají horoskopy a popisy na webu.',
     byline: 'Vypočteno z astronomických efemerid · Jak pracujeme',
@@ -89,6 +95,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   hu: {
+    monthsH: '{sign}: 2027 hónapról hónapra',
     slug: 'hogyan-dolgozunk', nav: 'Hogyan dolgozunk', title: 'Hogyan dolgozunk: számítások és szövegek · Mirastela',
     desc: 'Hogyan számolja a Mirastela a bolygók helyzetét, és hogyan készülnek a horoszkópok és leírások.',
     byline: 'Csillagászati efemeridákból számolva · Hogyan dolgozunk',
@@ -101,6 +108,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   de: {
+    monthsH: '{sign}: 2027 Monat für Monat',
     slug: 'so-arbeiten-wir', nav: 'So arbeiten wir', title: 'So arbeiten wir: Berechnung und Texte · Mirastela',
     desc: 'Wie Mirastela Planetenstände berechnet und wie die Horoskope und Beschreibungen auf der Seite entstehen.',
     byline: 'Aus astronomischen Ephemeriden berechnet · So arbeiten wir',
@@ -113,6 +121,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   fr: {
+    monthsH: '{sign} : 2027 mois par mois',
     slug: 'notre-methode', nav: 'Notre méthode', title: 'Notre méthode : calculs et textes · Mirastela',
     desc: 'Comment Mirastela calcule la position des planètes et comment sont rédigés les horoscopes et descriptions du site.',
     byline: 'Calculé à partir des éphémérides astronomiques · Notre méthode',
@@ -125,6 +134,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   it: {
+    monthsH: '{sign}: 2027 mese per mese',
     slug: 'il-nostro-metodo', nav: 'Il nostro metodo', title: 'Il nostro metodo: calcoli e testi · Mirastela',
     desc: 'Come Mirastela calcola le posizioni dei pianeti e come nascono gli oroscopi e le descrizioni del sito.',
     byline: 'Calcolato dalle effemeridi astronomiche · Il nostro metodo',
@@ -137,6 +147,7 @@ export const TRUST: Record<Lang, Trust> = {
     },
   },
   es: {
+    monthsH: '{sign}: 2027 mes a mes',
     slug: 'como-trabajamos', nav: 'Cómo trabajamos', title: 'Cómo trabajamos: cálculos y textos · Mirastela',
     desc: 'Cómo calcula Mirastela la posición de los planetas y cómo se escriben los horóscopos y descripciones del sitio.',
     byline: 'Calculado con efemérides astronómicas · Cómo trabajamos',

@@ -127,6 +127,41 @@ def venus_text(facts: dict, sign: int) -> str:
     return "\n".join(rows)
 
 
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+             "November", "December"]
+
+
+def month_text(facts: dict, sign: int) -> str:
+    """The sky month by month for one sign (Sun, Venus and Mars signs, sign changes of the slow planets,
+    Mercury retrogrades and eclipses), each with the life area it touches. For the month-by-month section."""
+    from sky import AREAS
+    area = lambda s: AREAS[(s - sign) % 12]
+    year = facts["year"]
+    sun = periods(year, swe.SUN)
+    rows = [f"Year {year}, month by month, for {SIGNS[sign]}. Each fact names the area of life it touches for this sign (solar houses, already worked out; use exactly these)."]
+    for m in range(1, 13):
+        a, b = f"{year}-{m:02d}-01", f"{year}-{m:02d}-{31 if m in (1, 3, 5, 7, 8, 10, 12) else 30 if m != 2 else 28}"
+        over = lambda per: [p for p in per if p["from"] <= b and p["to"] >= a]
+        rows.append(f"\n{MONTHS_EN[m - 1]}:")
+        for name, per in (("Sun", sun), ("Venus", facts.get("venus", [])), ("Mars", facts["slow"]["mars"])):
+            for p in over(per):
+                rows.append(f"- {name} in {SIGNS[p['sign']]} from {max(p['from'], a)} to {min(p['to'], b)} → {area(p['sign'])}")
+        for pid, per in facts["slow"].items():
+            if pid == "mars":
+                continue
+            for p in per:
+                if a <= p["from"] <= b and p["from"] != f"{year}-01-01":
+                    rows.append(f"- {pid} enters {SIGNS[p['sign']]} on {p['from']} → {area(p['sign'])}")
+        for pid, rs in facts["retro"].items():
+            for r in rs:
+                if r["from"] <= b and r["to"] >= a:
+                    rows.append(f"- {pid} retrograde from {r['from']} to {r['to']} in {SIGNS[r['sign']]} → {area(r['sign'])}")
+        for e in facts["eclipses"]:
+            if a <= e["date"] <= b:
+                rows.append(f"- {e['type']} on {e['date']} in {SIGNS[e['sign']]} → {area(e['sign'])}")
+    return "\n".join(rows)
+
+
 if __name__ == "__main__":
     f = year_facts(2027)
     print(year_text(f, 0))

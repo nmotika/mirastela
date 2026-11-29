@@ -38,6 +38,7 @@ const ld = ldJson([articleLd(h1, description, url, lang), crumbsLd(crumbs), ...(
         <div class="rd"><h2>{s.h}</h2>{paragraphs(s.text).map((p) => <p>{p}</p>)}</div>
       ))}
     </article>
+    <slot name="after" />
     <section class="bcta">
       <h2 class="sf">{S.ctaTitle}</h2>
       <p class="mu">{S.ctaText}</p>

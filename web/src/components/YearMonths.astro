@@ -1,0 +1,23 @@
+---
+// "2027 month by month": twelve short paragraphs on the yearly page (api/seo_gen.py, kind "months").
+import type { Lang } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { TRUST } from '../i18n/lang/trust';
+import { monthTexts } from '../lib/seo';
+
+interface Props { lang: Lang; sign: number; signKey: string }
+const { lang, sign, signKey } = Astro.props;
+const texts = monthTexts(lang, signKey);
+const fmt = new Intl.DateTimeFormat(lang, { month: 'long', timeZone: 'UTC' });
+const name = (m: number) => { const s = fmt.format(new Date(Date.UTC(2027, m, 15))); return s.charAt(0).toUpperCase() + s.slice(1); };
+---
+{texts.some(Boolean) && (
+  <section class="ymonths hread ready sart">
+    <h2 class="sf">{fill(TRUST[lang].monthsH, { sign: t(lang).astro.signs[sign] })}</h2>
+    {texts.map((tx, m) => tx && <div class="rd"><h3>{name(m)}</h3><p>{tx}</p></div>)}
+  </section>
+)}
+<style>
+  .ymonths { margin-top: 28px; }
+  .ymonths h3 { font-size: 18px; margin: 18px 0 6px; }
+</style>
