@@ -100,7 +100,7 @@ def pages():
         for i in items:
             waiting[i] = min(waiting.get(i, created), created)
     now = datetime.now(timezone.utc)
-    for day in (today - timedelta(days=1), today, today + timedelta(days=1)):
+    for day in (today, today + timedelta(days=1), today - timedelta(days=1)):  # today first: it is what visitors read
         for lang in report.LANG_NAME:
             if app._daily_cached(lang, day.isoformat()):
                 continue
