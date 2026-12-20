@@ -244,7 +244,7 @@ const clientData = JSON.stringify({
           <div class="mob">
             <h2 class="sf h2">{O.incTitle}</h2>
             <div class="incs" data-incs>
-              {[[SH.incPlain, ''], ...O.inc].map(([a, b]) => <div class="inc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="2" aria-hidden="true" set:html={tick} /><div><strong>{a}</strong>{b && <p>{b}</p>}</div></div>)}
+              {[...O.inc.slice(0, -1), [SH.incPlain, ''], ...O.inc.slice(-1)].map(([a, b]) => <div class="inc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="2" aria-hidden="true" set:html={tick} /><div><strong>{a}</strong>{b && <p>{b}</p>}</div></div>)}
             </div>
             <div class="pricebox">
               <p style="font-weight:600">{O.cardTitle}</p>
@@ -289,7 +289,7 @@ const clientData = JSON.stringify({
             <p class="mu tiny">{O.ctaNote}</p>
           </div>
           <div class="incs desk" data-incs>
-            {[[SH.incPlain], ...O.inc].map(([a]) => <div class="inc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="2" aria-hidden="true" set:html={tick} /><span>{a}</span></div>)}
+            {[...O.inc.slice(0, -1), [SH.incPlain], ...O.inc.slice(-1)].map(([a]) => <div class="inc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="2" aria-hidden="true" set:html={tick} /><span>{a}</span></div>)}
           </div>
           <p class="mu tiny desk payl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D9B26A" stroke-width="1.8" aria-hidden="true" set:html={lock} />{O.payMethods}</p>
         </aside>

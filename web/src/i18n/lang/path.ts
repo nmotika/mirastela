@@ -9,6 +9,7 @@ export interface Path {
   emailNew: string;
   qEyebrow: string; qTitle: string; qLock: string;
   qBoth: string; qSame: string; // Sun and Moon in two signs, or in one
+  gap: string; // under that question after a free reading: what the report adds
   q: { love: string; career: string; money: string; growth: string };
 }
 
@@ -23,6 +24,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Iz tvoje karte', qTitle: 'Na ova pitanja odgovara tvoj izvještaj', qLock: 'Odgovori su u cijelom izvještaju',
     qBoth: 'Gdje se tvoje Sunce {signIn} i Mjesec {moonIn} slažu, a gdje vuku na različite strane?',
     qSame: 'Sunce i Mjesec su ti u istom znaku. Gdje ti to daje snagu, a gdje možeš pretjerati?',
+    gap: 'Besplatno tumačenje opisuje svaki dio karte zasebno. Izvještaj odgovara na ovo pitanje i pokazuje kako se to vidi u tvojoj svakodnevici.',
     q: {
       love: 'Kako voliš, što ti u odnosu pomaže, a što te udaljava?',
       career: 'U kakvom poslu i ritmu najbolje radiš, a što te iscrpljuje?',
@@ -40,6 +42,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Z Twojego kosmogramu', qTitle: 'Na te pytania odpowiada Twój raport', qLock: 'Odpowiedzi są w pełnym raporcie',
     qBoth: 'W czym Twoje Słońce {signIn} i Księżyc {moonIn} są zgodne, a gdzie ciągną w różne strony?',
     qSame: 'Twoje Słońce i Księżyc są w tym samym znaku. Gdzie daje Ci to siłę, a gdzie łatwo o przesadę?',
+    gap: 'Darmowy opis pokazuje każdy element osobno. Raport odpowiada na to pytanie i pokazuje, jak to wygląda w Twojej codzienności.',
     q: {
       love: 'Jak kochasz, co pomaga Ci w związku, a co Cię oddala?',
       career: 'W jakiej pracy i w jakim rytmie działasz najlepiej, a co Cię wyczerpuje?',
@@ -57,6 +60,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Iz tvoje karte', qTitle: 'Na ta vprašanja odgovori tvoje poročilo', qLock: 'Odgovori so v celotnem poročilu',
     qBoth: 'Kje se tvoje Sonce {signIn} in Luna {moonIn} ujemata in kje vlečeta vsak v svojo smer?',
     qSame: 'Sonce in Luna sta pri tebi v istem znamenju. Kje ti to daje moč in kje lahko pretiravaš?',
+    gap: 'Brezplačna razlaga opiše vsak del karte posebej. Poročilo odgovori na to vprašanje in pokaže, kako se to kaže v tvojem vsakdanu.',
     q: {
       love: 'Kako ljubiš, kaj ti v odnosu pomaga in kaj te oddalji?',
       career: 'Pri kakšnem delu in v kakšnem ritmu ti gre najbolje in kaj te izčrpa?',
@@ -74,6 +78,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Din harta ta', qTitle: 'La aceste întrebări răspunde raportul tău', qLock: 'Răspunsurile sunt în raportul complet',
     qBoth: 'Unde se înțeleg Soarele tău {signIn} și Luna {moonIn} și unde trag în direcții diferite?',
     qSame: 'Ai Soarele și Luna în aceeași zodie. Unde îți dă asta putere și unde poți exagera?',
+    gap: 'Interpretarea gratuită descrie fiecare parte separat. Raportul răspunde la această întrebare și arată cum se vede în viața ta de zi cu zi.',
     q: {
       love: 'Cum iubești, ce te ajută într-o relație și ce te îndepărtează?',
       career: 'În ce fel de muncă și în ce ritm dai ce ai mai bun și ce te epuizează?',
@@ -91,6 +96,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Z tvého horoskopu', qTitle: 'Na tyto otázky odpovídá tvá zpráva', qLock: 'Odpovědi najdeš v celé zprávě',
     qBoth: 'V čem se tvé Slunce {signIn} a Měsíc {moonIn} shodnou a kde táhnou každý jinam?',
     qSame: 'Slunce a Měsíc máš ve stejném znamení. Kde ti to dává sílu a kde to můžeš přehánět?',
+    gap: 'Bezplatný výklad popisuje každou část zvlášť. Zpráva odpovídá na tuto otázku a ukazuje, jak se to projevuje v tvém běžném životě.',
     q: {
       love: 'Jak miluješ, co ti ve vztahu pomáhá a co tě vzdaluje?',
       career: 'Při jaké práci a v jakém rytmu ti to jde nejlépe a co tě vyčerpává?',
@@ -108,6 +114,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'A képletedből', qTitle: 'Ezekre a kérdésekre válaszol a jelentésed', qLock: 'A válaszok a teljes jelentésben vannak',
     qBoth: 'Miben ért egyet benned {signIn} álló Nap és {moonIn} álló Hold, és hol húznak két irányba?',
     qSame: 'A Napod és a Holdad ugyanabban a jegyben áll. Hol ad ez erőt, és hol eshetsz túlzásba?',
+    gap: 'Az ingyenes értelmezés külön-külön írja le a részeket. A jelentés erre a kérdésre válaszol, és megmutatja, hogyan látszik ez a hétköznapjaidban.',
     q: {
       love: 'Hogyan szeretsz, mi segít egy kapcsolatban, és mi távolít el?',
       career: 'Milyen munkában és ritmusban vagy a legjobb, és mi merít ki?',
@@ -125,6 +132,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Aus deinem Horoskop', qTitle: 'Diese Fragen beantwortet deine Auswertung', qLock: 'Die Antworten stehen in der vollständigen Auswertung',
     qBoth: 'Wo sind sich deine Sonne {signIn} und dein Mond {moonIn} einig, und wo ziehen sie in verschiedene Richtungen?',
     qSame: 'Sonne und Mond stehen bei dir im selben Zeichen. Wo gibt dir das Kraft, und wo übertreibst du leicht?',
+    gap: 'Die kostenlose Deutung beschreibt jeden Teil für sich. Die Auswertung beantwortet diese Frage und zeigt, wie es sich in deinem Alltag zeigt.',
     q: {
       love: 'Wie liebst du, was hilft dir in einer Beziehung, und was schafft Distanz?',
       career: 'Bei welcher Arbeit und in welchem Rhythmus bist du am besten, und was laugt dich aus?',
@@ -142,6 +150,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'D’après ton thème', qTitle: 'Ton rapport répond à ces questions', qLock: 'Les réponses sont dans le rapport complet',
     qBoth: 'Où ton Soleil {signIn} et ta Lune {moonIn} s’accordent-ils, et où tirent-ils dans des directions différentes ?',
     qSame: 'Ton Soleil et ta Lune sont dans le même signe. Où cela te donne-t-il de la force, et où peux-tu en faire trop ?',
+    gap: 'L’interprétation gratuite décrit chaque élément séparément. Le rapport répond à cette question et montre comment cela se voit dans ton quotidien.',
     q: {
       love: 'Comment aimes-tu, qu’est-ce qui t’aide dans une relation, et qu’est-ce qui t’éloigne ?',
       career: 'Dans quel travail et à quel rythme donnes-tu le meilleur, et qu’est-ce qui t’épuise ?',
@@ -159,6 +168,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'Dal tuo tema', qTitle: 'Il tuo report risponde a queste domande', qLock: 'Le risposte sono nel report completo',
     qBoth: 'Dove vanno d’accordo il tuo Sole {signIn} e la tua Luna {moonIn}, e dove tirano in direzioni diverse?',
     qSame: 'Il tuo Sole e la tua Luna sono nello stesso segno. Dove ti dà forza, e dove rischi di esagerare?',
+    gap: 'L’interpretazione gratuita descrive ogni parte da sola. Il report risponde a questa domanda e mostra come si vede nella tua vita di ogni giorno.',
     q: {
       love: 'Come ami, che cosa ti aiuta in una relazione e che cosa ti allontana?',
       career: 'In quale lavoro e con quale ritmo dai il meglio, e che cosa ti sfinisce?',
@@ -176,6 +186,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'De tu carta', qTitle: 'Tu informe responde a estas preguntas', qLock: 'Las respuestas están en el informe completo',
     qBoth: '¿En qué coinciden tu Sol {signIn} y tu Luna {moonIn}, y dónde tiran en direcciones distintas?',
     qSame: 'Tu Sol y tu Luna están en el mismo signo. ¿Dónde te da fuerza y dónde puedes excederte?',
+    gap: 'La interpretación gratuita describe cada parte por separado. El informe responde a esta pregunta y muestra cómo se nota en tu día a día.',
     q: {
       love: '¿Cómo amas, qué te ayuda en una relación y qué te aleja?',
       career: '¿En qué trabajo y a qué ritmo das lo mejor de ti, y qué te agota?',
@@ -193,6 +204,7 @@ export const PATH: Record<Lang, Path> = {
     qEyebrow: 'From your chart', qTitle: 'Your report answers these questions', qLock: 'The answers are in the full report',
     qBoth: 'Where do your Sun {signIn} and your Moon {moonIn} agree, and where do they pull in different directions?',
     qSame: 'Your Sun and Moon are in the same sign. Where does that give you strength, and where can you overdo it?',
+    gap: 'The free reading describes each part on its own. The report answers this question and shows how it plays out in your everyday life.',
     q: {
       love: 'How do you love, what helps you in a relationship, and what pushes you away?',
       career: 'In what kind of work and rhythm are you at your best, and what drains you?',

@@ -550,7 +550,7 @@ function renderOffer() {
     const label = fill(D.offer.chapters, { list: state.focus.map((f) => D.quiz.focus[f]).join(', ') });
     const strong = row.querySelector('strong');
     if (strong) { strong.textContent = label; row.querySelector('p')!.textContent = D.offer.chaptersDesc; } else row.querySelector('span')!.textContent = label;
-    box.insertBefore(row, box.lastElementChild);
+    box.prepend(row); // the chapters they chose come first
   });
   applyCouponUi();
 }

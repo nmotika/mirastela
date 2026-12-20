@@ -72,14 +72,20 @@ function init(cfg: any) {
     a.className = 'btn'; a.href = cfg.start; a.textContent = cfg.card.btn;
     return handOver(a);
   }
-  function card() {
+  function card(rows = [['h2', 'sf', cfg.card.h], ['p', '', cfg.card.text], ['p', 'rprice', cfg.card.price]]) {
     const box = document.createElement('aside');
     box.className = 'rcard';
-    for (const [tag, cls, text] of [['h2', 'sf', cfg.card.h], ['p', '', cfg.card.text], ['p', 'rprice', cfg.card.price]]) {
+    for (const [tag, cls, text] of rows) {
       const n = document.createElement(tag); n.className = cls; n.textContent = text; box.append(n);
     }
     box.append(button());
     return box;
+  }
+  /** After the free reading: the question it leaves open for this very chart, which the report answers. */
+  function question(sun: number, moon: number, more: string[][] = []) {
+    const A = cfg.astro, C = cfg.card;
+    const q = sun === moon ? C.qSame : fill(C.qBoth, { signIn: A.signIn[sun], moonIn: A.signIn[moon] });
+    return card([['p', 'ek', C.eyebrow], ['h2', 'sf', q], ['p', '', C.gap], ...more, ['p', 'rprice', C.price]]);
   }
   document.querySelectorAll<HTMLAnchorElement>('.pcta .btn').forEach(handOver);
 
@@ -123,7 +129,8 @@ function init(cfg: any) {
       if (cfg.mode !== 'natal' && c.timeKnown && c.angles) nodes.push(item(SIGN_GLYPHS[c.angles.asc.signIndex], S.asc, A.signs[c.angles.asc.signIndex], S.explain.asc));
       const notes = c.timeKnown ? [] : [S.ascNeedsTime, S.moonUnsure];
       for (const n of notes) { const p = document.createElement('p'); p.className = 'note'; p.textContent = n; nodes.push(p); }
-      nodes.push(cfg.mode === 'natal' ? button() : card()); // the long natal result has the card under the wheel
+      // The long natal result already has the card with the length and the PDF under the wheel.
+      nodes.push(question(sun, moon, cfg.mode === 'natal' ? [] : [['p', '', cfg.card.text]]));
       out.replaceChildren(...nodes);
       out.hidden = false;
       const example = document.getElementById('natalExample');

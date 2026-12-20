@@ -48,7 +48,7 @@ const app = tool(kind) ? [{ '@context': 'https://schema.org', '@type': 'WebAppli
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'Mirastela', url: 'https://mirastela.com/' } }] : [];
 const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [nav, `/${lang}/${paths[lang]}`]]), ...app, ...(N ? [faqLd(N.faq)] : [])]);
 const W = PATH[lang];
-const card = { h: W.cardH, text: W.cardText, price: fill(W.cardPrice, { price: formatPrice(lang) }), btn: W.cardBtn };
+const card = { h: W.cardH, text: W.cardText, price: fill(W.cardPrice, { price: formatPrice(lang) }), btn: W.cardBtn, eyebrow: W.qEyebrow, qBoth: W.qBoth, qSame: W.qSame, gap: W.gap };
 const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, natal: N?.ui, planets: N ? d.astro.planets : undefined, houseTopics: N ? d.astro.houseTopics : undefined, asc: d.astro.asc, card, start: `/${lang}/start/` });
 const hubLink = (i: number) => kind === 'compat' ? '' : (page(kind as 'year' | 'signs', lang, SIGN_KEYS[i]) ? `/${lang}/${S.slugs[kind]}/${signSlug(lang, i)}/` : '');
 const pairData = kind === 'compat' ? JSON.stringify({ url: `/data/compat/${lang}.json`, signs, h1: S.compat.h1, h: S.compat.h, error: S.calc.error }) : '{}';
