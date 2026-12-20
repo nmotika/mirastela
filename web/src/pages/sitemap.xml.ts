@@ -10,15 +10,15 @@ import { SIGN_KEYS, page, hasAny } from '../lib/seo';
 
 const SITE = 'https://mirastela.com';
 
-/** Indexable pages only, with hreflang alternates: home and the tools in every language, articles in ARTICLE_LOCALES. */
+/** Indexable pages only, with hreflang alternates: home, daily horoscope and the tools in every language, articles in ARTICLE_LOCALES. */
 export function GET() {
   const groups: Record<Lang, string>[] = [];
   const per = (f: (l: Lang) => string) => Object.fromEntries(LOCALES.map((l) => [l, f(l)])) as Record<Lang, string>;
   groups.push(per(() => ''));
   groups.push(per((l) => `${t(l).horo.slug}/`));
   for (let i = 0; i < 12; i++) groups.push(per((l) => `${t(l).horo.slug}/${t(l).horo.signSlugs[i]}/`));
-  const urls = groups.flatMap((g) => (g.en === '' ? LOCALES : ARTICLE_LOCALES).map((l) => {
-    const alts = (g.en === '' ? LOCALES : ARTICLE_LOCALES).map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}/${a}/${g[a]}"/>`).join('');
+  const urls = groups.flatMap((g) => LOCALES.map((l) => {
+    const alts = LOCALES.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}/${a}/${g[a]}"/>`).join('');
     const daily = g[l] !== '';
     return `<url><loc>${SITE}/${l}/${g[l]}</loc>${daily ? '<changefreq>daily</changefreq>' : ''}${alts}${daily ? '' : `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`}</url>`;
   }));
