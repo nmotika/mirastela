@@ -3,6 +3,7 @@ import type { Lang } from '../config';
 // "Free natal chart" tool page. Only the languages listed here have the page; add a language block to launch it there.
 export interface Natal {
   slug: string; nav: string; title: string; desc: string; h1: string; intro: string;
+  home: { cta: string; note: string }; // the one button on the home page, which leads to this page
   info: {
     example: string; exampleNote: string;
     whatH: string; what: string[];
@@ -26,6 +27,7 @@ export const NATAL: Partial<Record<Lang, Natal>> = {
     title: 'Besplatna natalna karta: izračun i tumačenje · Mirastela',
     desc: 'Izračunaj natalnu kartu besplatno i bez e-maila: crtež karte, planeti u znakovima i kućama, podznak, aspekti i kratko tumačenje.',
     h1: 'Besplatna natalna karta',
+    home: { cta: 'Izračunaj besplatnu kartu', note: 'Rezultat odmah · bez e-maila' },
     intro: 'Upiši datum, vrijeme i mjesto rođenja. Odmah dobivaš crtež karte, položaje planeta, podznak, kuće, aspekte i kratko tumačenje. Bez registracije i bez e-maila.',
     info: {
       example: 'Primjer natalne karte', exampleNote: 'Vanjski krug su znakovi zodijaka, unutra su planeti. Zlatna crta s lijeve strane je podznak, a crte u sredini su aspekti.',
@@ -74,6 +76,7 @@ export const NATAL: Partial<Record<Lang, Natal>> = {
     title: 'Kosmogram urodzeniowy za darmo: oblicz z opisem · Mirastela',
     desc: 'Oblicz kosmogram za darmo i bez podawania e-maila: rysunek, planety w znakach i domach, ascendent, aspekty i krótki opis.',
     h1: 'Kosmogram urodzeniowy za darmo',
+    home: { cta: 'Oblicz darmowy kosmogram', note: 'Wynik od razu · bez e-maila' },
     intro: 'Podaj datę, godzinę i miejsce urodzenia. Od razu zobaczysz rysunek kosmogramu, położenie planet, ascendent, domy, aspekty i krótki opis. Bez rejestracji i bez e-maila.',
     info: {
       example: 'Przykładowy kosmogram', exampleNote: 'Zewnętrzny krąg to znaki zodiaku, w środku są planety. Złota linia po lewej stronie to ascendent, a linie pośrodku to aspekty.',
