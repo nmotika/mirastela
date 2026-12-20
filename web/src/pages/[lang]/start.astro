@@ -5,6 +5,7 @@ import Logo from '../../components/Logo.astro';
 import { LOCALES, PRICE, UPSELL, SUB, INTL, formatPrice, type Lang } from '../../i18n/config';
 import { t, fill } from '../../i18n';
 import { PATH } from '../../i18n/lang/path';
+import { SAMPLE } from '../../i18n/lang/sample';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
@@ -240,6 +241,7 @@ const clientData = JSON.stringify({
             <h2 class="sf">{W.qTitle}</h2>
             <ul class="oqs" id="oQs"></ul>
             <p class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" set:html={lock} />{W.qLock}</p>
+            {SAMPLE[lang] && <p class="osample"><a href={`/${lang}/${SAMPLE[lang]!.slug}/`} target="_blank" rel="noopener">{SAMPLE[lang]!.link} ›</a></p>}
           </article>
           <div class="mob">
             <h2 class="sf h2">{O.incTitle}</h2>
@@ -622,6 +624,7 @@ const clientData = JSON.stringify({
   .oqs p { font-family: var(--serif); font-size: 19px; line-height: 1.4; color: var(--paper-ink); }
   .oqs small { display: block; margin-top: 4px; font-size: 13px; color: var(--paper-accent); }
   .lock { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--paper-ink); color: var(--paper); font: 700 14px var(--sans); }
+  .osample { margin-top: 12px; } .osample a { color: var(--paper-accent); font-weight: 600; }
   .h2 { font-size: 28px; line-height: 1.15; margin: 40px 0 16px; }
   .incs .inc:last-child { border-bottom: 1px solid var(--line); }
   .pricebox { margin: 28px -8px 0; padding: 24px 20px; border-radius: 20px; border: 1px solid var(--gold); display: flex; flex-direction: column; gap: 8px; }

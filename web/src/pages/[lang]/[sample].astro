@@ -1,0 +1,80 @@
+---
+// The sample report (i18n/lang/sample.ts), in the same design as a bought one (report.astro).
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { LOCALES, type Lang } from '../../i18n/config';
+import { t, fill } from '../../i18n';
+import { SAMPLE } from '../../i18n/lang/sample';
+import { NATAL } from '../../i18n/lang/natal';
+import { mdToHtml } from '../../scripts/md';
+import { wheelSvg } from '../../scripts/wheel';
+import { CUSP } from '../../scripts/cusp';
+import { BASIS } from '../../scripts/basis';
+import { ldJson, crumbsLd } from '../../lib/seo';
+import '../../styles/report.css';
+
+export function getStaticPaths() {
+  return LOCALES.filter((l) => SAMPLE[l]).map((lang) => ({ params: { lang, sample: SAMPLE[lang]!.slug } }));
+}
+const lang = Astro.params.lang as Lang;
+const X = SAMPLE[lang]!;
+const d = t(lang);
+const A = d.astro, c = X.chart;
+const exists = LOCALES.filter((l) => SAMPLE[l]);
+const paths = Object.fromEntries(LOCALES.map((l) => [l, SAMPLE[l] ? `${SAMPLE[l]!.slug}/` : ''])) as Record<Lang, string>;
+const next = NATAL[lang] ? `/${lang}/${NATAL[lang]!.slug}/` : `/${lang}/start/`;
+
+const secs = X.md.split(/^## /m).slice(1).map((s, i) => {
+  const [title, ...rest] = s.split('\n');
+  return { id: `s${i}`, title: title.trim(), html: mdToHtml(rest.join('\n'), BASIS[lang] ?? BASIS.en) };
+});
+const cusp = (i?: number | null) => (i == null ? '' : `${CUSP[lang] ?? CUSP.en} ${A.signs[i]}`);
+const big = [[A.planets.sun, c.planets[0]], [A.planets.moon, c.planets[1]], [A.asc, c.angles.asc]] as [string, { signIndex: number; cusp?: number | null }][];
+const pos = (p: { deg: number; min: number; retro?: boolean }) => `${p.deg}°${String(p.min).padStart(2, '0')}′${p.retro ? ' R' : ''}`;
+const GLYPH: Record<string, string> = { sun: '☉', moon: '☽', mercury: '☿', venus: '♀', mars: '♂', jupiter: '♃', saturn: '♄', uranus: '♅', neptune: '♆', pluto: '♇', node: '☊' };
+const wheel = (size: number) => wheelSvg({ planets: c.planets, asc: c.angles.asc.lon, cusps: c.houses.cusps, aspects: c.aspects.slice(0, 8) }, { size, label: d.report.tabs.natal, still: true });
+const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [X.title.split(' · ')[0], `/${lang}/${X.slug}/`]])]);
+---
+<Base lang={lang} path={paths[lang]} paths={paths} alts={exists} title={X.title} description={X.desc}>
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <div class="wrap"><Header lang={lang} path={paths[lang]} paths={paths} /></div>
+  <main class="rep">
+    <section class="wrap rhero">
+      <div class="rh-text">
+        <p class="ey">{X.title.split(' · ')[0]}</p>
+        <h1 class="sf">{X.h1}</h1>
+        <p class="mu small">{X.birth}</p>
+        <div class="rwheel mobw" set:html={wheel(300)} />
+        <div class="big3">{big.map(([l, p]) => <div><span class="l">{l}</span><strong>{A.signs[p.signIndex]}</strong>{cusp(p.cusp) && <span class="cu">{cusp(p.cusp)}</span>}</div>)}</div>
+        <p class="snote">{X.note}</p>
+      </div>
+      <div class="rwheel deskw" set:html={wheel(460)} />
+    </section>
+    <div class="rpaper">
+      <div class="panel"><div class="wrap">
+        <nav class="toc" aria-label={d.rep2.toc}>{secs.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}<a href="#planets">{d.rep2.planetsTitle}</a></nav>
+        <div>
+          {secs.map((s, i) => <section class:list={['rd', { rsum: i === 0, rgloss: i === secs.length - 1 }]} id={s.id}><h2>{s.title}</h2><Fragment set:html={s.html} /></section>)}
+          <section class="rd" id="planets">
+            <p class="kick">{d.report.dataTitle}</p><h2>{d.rep2.planetsTitle}</h2>
+            <div>{c.planets.map((p) => <div class="pl"><span class="g" aria-hidden="true">{GLYPH[p.id]}&#xFE0E;</span><div><strong>{A.planets[p.id]} {A.signIn[p.signIndex]} · {fill(d.rep2.house, { n: p.house })}</strong><span class="ps">{pos(p)}</span></div></div>)}</div>
+          </section>
+          <section class="rd scta">
+            <h2>{X.ctaH}</h2><p>{X.ctaText}</p>
+            <a href={next} class="btn">{X.ctaBtn}</a>
+            <p class="sdisc">{d.rep2.disclaimer}</p>
+          </section>
+        </div>
+      </div></div>
+    </div>
+  </main>
+  <Footer lang={lang} path={paths[lang]} paths={paths} />
+</Base>
+
+<style>
+  .snote { padding: 14px 16px; border: 1px solid var(--gold); border-radius: 14px; font-size: 14px; line-height: 1.55; text-align: left; color: var(--ink); }
+  .rd { scroll-margin-top: 16px; }
+  .rd.scta .btn { align-self: flex-start; }
+  .rd.scta .sdisc { font: 13px/1.5 var(--sans); color: var(--paper-muted); }
+</style>

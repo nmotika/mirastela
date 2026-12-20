@@ -2,6 +2,7 @@ import { wheelSvg } from './wheel';
 import { mdToHtml } from './md';
 import { fill } from '../i18n/fill';
 import { CUSP } from './cusp';
+import { BASIS } from './basis';
 
 interface Planet { id: string; lon: number; signIndex: number; deg: number; min: number; house?: number; retro: boolean; cusp?: number | null }
 interface Angle { lon: number; signIndex: number; deg: number; min: number; cusp?: number | null }
@@ -69,10 +70,6 @@ function hero(o: Order) {
   $('rBig3').style.gridTemplateColumns = `repeat(${big.length}, minmax(0, 1fr))`;
 }
 
-const BASIS: Record<string, string> = {
-  pl: 'Podstawa astrologiczna', hr: 'Astrološka podloga', sl: 'Astrološka podlaga', ro: 'Baza astrologică', cs: 'Astrologický základ',
-  hu: 'Asztrológiai háttér', de: 'Astrologischer Hintergrund', fr: 'Base astrologique', it: 'Base astrologica', es: 'Base astrológica', en: 'Astrological basis',
-};
 const basisLabel = BASIS[cfg.lang] ?? BASIS.en;
 
 /** Real PDF from the server. The page sends only what it shows in the reader's language (labels and table rows). */

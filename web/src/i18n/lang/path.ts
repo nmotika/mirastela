@@ -16,7 +16,7 @@ export interface Path {
 export const PATH: Record<Lang, Path> = {
   hr: {
     cardH: 'Ovo su dijelovi tvoje karte. Izvještaj ih povezuje u cjelinu.',
-    cardText: 'Oko 2.500 riječi jednostavnim jezikom, napisanih za tvoju kartu, s posebnim poglavljem za svako područje koje odabereš. Dobivaš i PDF.',
+    cardText: 'Osobni izvještaj jednostavnim jezikom, napisan za tvoju kartu, s posebnim poglavljem za svako područje koje odabereš. Dobivaš i PDF.',
     cardPrice: 'Cijeli izvještaj stoji {price}, jednokratno. Prvo dobivaš besplatan sažetak.',
     cardBtn: 'Započni s besplatnim sažetkom',
     quickH: 'Još malo o tebi', quickSub: 'Karta je već izračunata. Odgovorima prilagođavaš sažetak i izvještaj.', edit: 'Promijeni',
@@ -34,7 +34,7 @@ export const PATH: Record<Lang, Path> = {
   },
   pl: {
     cardH: 'To są elementy Twojego kosmogramu. Raport łączy je w całość.',
-    cardText: 'Około 2500 słów prostym językiem, napisanych dla Twojego kosmogramu, z osobnym rozdziałem o każdym wybranym obszarze. Otrzymasz też PDF.',
+    cardText: 'Osobisty raport prostym językiem, napisany dla Twojego kosmogramu, z osobnym rozdziałem o każdym wybranym obszarze. Otrzymasz też PDF.',
     cardPrice: 'Pełny raport kosztuje {price}, jednorazowo. Najpierw dostajesz darmowe podsumowanie.',
     cardBtn: 'Zacznij od darmowego podsumowania',
     quickH: 'Jeszcze trochę o Tobie', quickSub: 'Kosmogram jest już obliczony. Odpowiedzi pozwolą dopasować podsumowanie i raport.', edit: 'Zmień',
@@ -52,7 +52,7 @@ export const PATH: Record<Lang, Path> = {
   },
   sl: {
     cardH: 'To so deli tvoje karte. Poročilo jih poveže v celoto.',
-    cardText: 'Približno 2500 besed v preprostem jeziku, napisanih za tvojo karto, s posebnim poglavjem za vsako področje, ki ga izbereš. Dobiš tudi PDF.',
+    cardText: 'Osebno poročilo v preprostem jeziku, napisano za tvojo karto, s posebnim poglavjem za vsako področje, ki ga izbereš. Dobiš tudi PDF.',
     cardPrice: 'Celotno poročilo stane {price}, enkratno. Najprej dobiš brezplačen povzetek.',
     cardBtn: 'Začni z brezplačnim povzetkom',
     quickH: 'Še malo o tebi', quickSub: 'Karta je že izračunana. Z odgovori prilagodiš povzetek in poročilo.', edit: 'Spremeni',
@@ -70,7 +70,7 @@ export const PATH: Record<Lang, Path> = {
   },
   ro: {
     cardH: 'Acestea sunt părțile hărții tale. Raportul le leagă într-un întreg.',
-    cardText: 'Aproximativ 2.500 de cuvinte în limbaj simplu, scrise pentru harta ta, cu un capitol separat pentru fiecare domeniu ales. Primești și un PDF.',
+    cardText: 'Un raport personal în limbaj simplu, scris pentru harta ta, cu un capitol separat pentru fiecare domeniu ales. Primești și un PDF.',
     cardPrice: 'Raportul complet costă {price}, o singură dată. Mai întâi primești un rezumat gratuit.',
     cardBtn: 'Începe cu rezumatul gratuit',
     quickH: 'Încă puțin despre tine', quickSub: 'Harta este deja calculată. Răspunsurile adaptează rezumatul și raportul.', edit: 'Modifică',
@@ -88,7 +88,7 @@ export const PATH: Record<Lang, Path> = {
   },
   cs: {
     cardH: 'Toto jsou části tvého horoskopu. Zpráva je spojí v celek.',
-    cardText: 'Asi 2 500 slov jednoduchým jazykem, napsaných pro tvůj horoskop, se samostatnou kapitolou o každé oblasti, kterou si vybereš. Dostaneš i PDF.',
+    cardText: 'Osobní zpráva jednoduchým jazykem, napsaná pro tvůj horoskop, se samostatnou kapitolou o každé oblasti, kterou si vybereš. Dostaneš i PDF.',
     cardPrice: 'Celá zpráva stojí {price}, jednorázově. Nejdřív dostaneš bezplatné shrnutí.',
     cardBtn: 'Začít bezplatným shrnutím',
     quickH: 'Ještě něco o tobě', quickSub: 'Horoskop je už spočítaný. Podle odpovědí upravíme shrnutí i zprávu.', edit: 'Změnit',
@@ -106,7 +106,7 @@ export const PATH: Record<Lang, Path> = {
   },
   hu: {
     cardH: 'Ezek a képleted részei. A jelentés egésszé kapcsolja össze őket.',
-    cardText: 'Körülbelül 2500 szó egyszerű nyelven, a te képletedhez írva, külön fejezettel minden területről, amelyet kiválasztasz. PDF-et is kapsz.',
+    cardText: 'Személyes jelentés egyszerű nyelven, a te képletedhez írva, külön fejezettel minden területről, amelyet kiválasztasz. PDF-et is kapsz.',
     cardPrice: 'A teljes jelentés ára {price}, egyszeri díj. Először ingyenes összefoglalót kapsz.',
     cardBtn: 'Kezdem az ingyenes összefoglalóval',
     quickH: 'Még egy kicsit rólad', quickSub: 'A képleted már elkészült. A válaszaidhoz igazítjuk az összefoglalót és a jelentést.', edit: 'Módosítás',
@@ -124,7 +124,7 @@ export const PATH: Record<Lang, Path> = {
   },
   de: {
     cardH: 'Das sind die Teile deines Horoskops. Die Auswertung fügt sie zu einem Ganzen zusammen.',
-    cardText: 'Rund 2.500 Wörter in einfacher Sprache, für dein Horoskop geschrieben, mit einem eigenen Kapitel für jeden Bereich, den du auswählst. Auch als PDF.',
+    cardText: 'Eine persönliche Auswertung in einfacher Sprache, für dein Horoskop geschrieben, mit einem eigenen Kapitel für jeden Bereich, den du auswählst. Auch als PDF.',
     cardPrice: 'Die vollständige Auswertung kostet einmalig {price}. Zuerst bekommst du eine kostenlose Zusammenfassung.',
     cardBtn: 'Mit der kostenlosen Zusammenfassung starten',
     quickH: 'Noch kurz zu dir', quickSub: 'Dein Horoskop ist schon berechnet. Mit deinen Antworten passen wir Zusammenfassung und Auswertung an.', edit: 'Ändern',
@@ -142,7 +142,7 @@ export const PATH: Record<Lang, Path> = {
   },
   fr: {
     cardH: 'Voici les éléments de ton thème. Le rapport les relie en un tout.',
-    cardText: 'Environ 2 500 mots dans un langage simple, écrits pour ton thème, avec un chapitre dédié à chaque domaine que tu choisis. Tu reçois aussi un PDF.',
+    cardText: 'Un rapport personnel dans un langage simple, écrit pour ton thème, avec un chapitre dédié à chaque domaine que tu choisis. Tu reçois aussi un PDF.',
     cardPrice: 'Le rapport complet coûte {price}, en une seule fois. Tu reçois d’abord un résumé gratuit.',
     cardBtn: 'Commencer par le résumé gratuit',
     quickH: 'Encore un peu sur toi', quickSub: 'Ton thème est déjà calculé. Tes réponses servent à adapter le résumé et le rapport.', edit: 'Modifier',
@@ -160,7 +160,7 @@ export const PATH: Record<Lang, Path> = {
   },
   it: {
     cardH: 'Queste sono le parti del tuo tema. Il report le collega in un insieme.',
-    cardText: 'Circa 2.500 parole in un linguaggio semplice, scritte per il tuo tema, con un capitolo dedicato a ogni area che scegli. Ricevi anche il PDF.',
+    cardText: 'Un report personale in un linguaggio semplice, scritto per il tuo tema, con un capitolo dedicato a ogni area che scegli. Ricevi anche il PDF.',
     cardPrice: 'Il report completo costa {price}, una volta sola. Prima ricevi un riassunto gratuito.',
     cardBtn: 'Inizia dal riassunto gratuito',
     quickH: 'Ancora qualcosa su di te', quickSub: 'Il tema è già calcolato. Le risposte servono ad adattare il riassunto e il report.', edit: 'Modifica',
@@ -178,7 +178,7 @@ export const PATH: Record<Lang, Path> = {
   },
   es: {
     cardH: 'Estas son las partes de tu carta. El informe las une en un todo.',
-    cardText: 'Unas 2500 palabras en lenguaje sencillo, escritas para tu carta, con un capítulo propio para cada área que elijas. También recibes un PDF.',
+    cardText: 'Un informe personal en lenguaje sencillo, escrito para tu carta, con un capítulo propio para cada área que elijas. También recibes un PDF.',
     cardPrice: 'El informe completo cuesta {price}, en un pago único. Primero recibes un resumen gratuito.',
     cardBtn: 'Empieza por el resumen gratuito',
     quickH: 'Un poco más sobre ti', quickSub: 'Tu carta ya está calculada. Tus respuestas sirven para adaptar el resumen y el informe.', edit: 'Cambiar',
@@ -196,7 +196,7 @@ export const PATH: Record<Lang, Path> = {
   },
   en: {
     cardH: 'These are the parts of your chart. The report joins them into a whole.',
-    cardText: 'About 2,500 words in plain language, written for your chart, with a separate chapter for every area you choose. You also get a PDF.',
+    cardText: 'A personal report in plain language, written for your chart, with a separate chapter for every area you choose. You also get a PDF.',
     cardPrice: 'The full report costs {price}, one time. You get a free summary first.',
     cardBtn: 'Start with the free summary',
     quickH: 'A little more about you', quickSub: 'Your chart is already calculated. Your answers shape the summary and the report.', edit: 'Change',

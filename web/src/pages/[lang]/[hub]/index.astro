@@ -10,6 +10,7 @@ import { SEO } from '../../../i18n/lang/seo';
 import { SEO2 } from '../../../i18n/lang/seo2';
 import { NATAL } from '../../../i18n/lang/natal';
 import { PATH } from '../../../i18n/lang/path';
+import { SAMPLE } from '../../../i18n/lang/sample';
 import NatalInfo from '../../../components/NatalInfo.astro';
 import { SIGN_GLYPHS, signRangeShort } from '../../../scripts/zodiac';
 import { SIGN_KEYS, page, hasAny, signSlug, ldJson, crumbsLd, faqLd } from '../../../lib/seo';
@@ -48,7 +49,7 @@ const app = tool(kind) ? [{ '@context': 'https://schema.org', '@type': 'WebAppli
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'Mirastela', url: 'https://mirastela.com/' } }] : [];
 const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [nav, `/${lang}/${paths[lang]}`]]), ...app, ...(N ? [faqLd(N.faq)] : [])]);
 const W = PATH[lang];
-const card = { h: W.cardH, text: W.cardText, price: fill(W.cardPrice, { price: formatPrice(lang) }), btn: W.cardBtn, eyebrow: W.qEyebrow, qBoth: W.qBoth, qSame: W.qSame, gap: W.gap };
+const card = { h: W.cardH, text: W.cardText, price: fill(W.cardPrice, { price: formatPrice(lang) }), btn: W.cardBtn, eyebrow: W.qEyebrow, qBoth: W.qBoth, qSame: W.qSame, gap: W.gap, sample: SAMPLE[lang] && { href: `/${lang}/${SAMPLE[lang]!.slug}/`, label: SAMPLE[lang]!.link } };
 const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, natal: N?.ui, planets: N ? d.astro.planets : undefined, houseTopics: N ? d.astro.houseTopics : undefined, asc: d.astro.asc, card, start: `/${lang}/start/` });
 const hubLink = (i: number) => kind === 'compat' ? '' : (page(kind as 'year' | 'signs', lang, SIGN_KEYS[i]) ? `/${lang}/${S.slugs[kind]}/${signSlug(lang, i)}/` : '');
 const pairData = kind === 'compat' ? JSON.stringify({ url: `/data/compat/${lang}.json`, signs, h1: S.compat.h1, h: S.compat.h, error: S.calc.error }) : '{}';

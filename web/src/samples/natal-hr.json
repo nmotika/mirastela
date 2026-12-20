@@ -1,0 +1,263 @@
+{
+ "timeKnown": true,
+ "utc": "1992-06-17T16:29:00+00:00",
+ "jd": 2448791.186806,
+ "planets": [
+  {
+   "id": "sun",
+   "lon": 86.7101,
+   "retro": false,
+   "sign": "gemini",
+   "signIndex": 2,
+   "deg": 26,
+   "min": 43,
+   "cusp": null,
+   "house": 7
+  },
+  {
+   "id": "moon",
+   "lon": 294.603,
+   "retro": false,
+   "sign": "capricorn",
+   "signIndex": 9,
+   "deg": 24,
+   "min": 36,
+   "cusp": null,
+   "house": 2
+  },
+  {
+   "id": "mercury",
+   "lon": 105.1014,
+   "retro": false,
+   "sign": "cancer",
+   "signIndex": 3,
+   "deg": 15,
+   "min": 6,
+   "house": 8
+  },
+  {
+   "id": "venus",
+   "lon": 87.8048,
+   "retro": false,
+   "sign": "gemini",
+   "signIndex": 2,
+   "deg": 27,
+   "min": 48,
+   "house": 7
+  },
+  {
+   "id": "mars",
+   "lon": 32.2261,
+   "retro": false,
+   "sign": "taurus",
+   "signIndex": 1,
+   "deg": 2,
+   "min": 14,
+   "house": 5
+  },
+  {
+   "id": "jupiter",
+   "lon": 157.8728,
+   "retro": false,
+   "sign": "virgo",
+   "signIndex": 5,
+   "deg": 7,
+   "min": 52,
+   "house": 9
+  },
+  {
+   "id": "saturn",
+   "lon": 318.1639,
+   "retro": true,
+   "sign": "aquarius",
+   "signIndex": 10,
+   "deg": 18,
+   "min": 10,
+   "house": 3
+  },
+  {
+   "id": "uranus",
+   "lon": 286.8259,
+   "retro": true,
+   "sign": "capricorn",
+   "signIndex": 9,
+   "deg": 16,
+   "min": 50,
+   "house": 2
+  },
+  {
+   "id": "neptune",
+   "lon": 288.1459,
+   "retro": true,
+   "sign": "capricorn",
+   "signIndex": 9,
+   "deg": 18,
+   "min": 9,
+   "house": 2
+  },
+  {
+   "id": "pluto",
+   "lon": 230.6343,
+   "retro": true,
+   "sign": "scorpio",
+   "signIndex": 7,
+   "deg": 20,
+   "min": 38,
+   "house": 12
+  },
+  {
+   "id": "node",
+   "lon": 270.6623,
+   "retro": false,
+   "sign": "capricorn",
+   "signIndex": 9,
+   "deg": 0,
+   "min": 40,
+   "house": 1
+  }
+ ],
+ "houses": {
+  "system": "P",
+  "cusps": [
+   239.5448,
+   271.6073,
+   310.6127,
+   348.4757,
+   18.3418,
+   41.0524,
+   59.5448,
+   91.6073,
+   130.6127,
+   168.4757,
+   198.3418,
+   221.0524
+  ]
+ },
+ "angles": {
+  "asc": {
+   "lon": 239.5448,
+   "sign": "scorpio",
+   "signIndex": 7,
+   "deg": 29,
+   "min": 33,
+   "cusp": 8
+  },
+  "mc": {
+   "lon": 168.4757,
+   "sign": "virgo",
+   "signIndex": 5,
+   "deg": 18,
+   "min": 29
+  }
+ },
+ "aspects": [
+  {
+   "a": "sun",
+   "b": "venus",
+   "type": "conjunction",
+   "orb": 1.09
+  },
+  {
+   "a": "uranus",
+   "b": "neptune",
+   "type": "conjunction",
+   "orb": 1.32
+  },
+  {
+   "a": "mercury",
+   "b": "uranus",
+   "type": "opposition",
+   "orb": 1.72
+  },
+  {
+   "a": "saturn",
+   "b": "pluto",
+   "type": "square",
+   "orb": 2.47
+  },
+  {
+   "a": "neptune",
+   "b": "pluto",
+   "type": "sextile",
+   "orb": 2.49
+  },
+  {
+   "a": "mercury",
+   "b": "neptune",
+   "type": "opposition",
+   "orb": 3.04
+  },
+  {
+   "a": "uranus",
+   "b": "pluto",
+   "type": "sextile",
+   "orb": 3.81
+  },
+  {
+   "a": "moon",
+   "b": "pluto",
+   "type": "sextile",
+   "orb": 3.97
+  },
+  {
+   "a": "venus",
+   "b": "mars",
+   "type": "sextile",
+   "orb": 4.42
+  },
+  {
+   "a": "sun",
+   "b": "mars",
+   "type": "sextile",
+   "orb": 5.52
+  },
+  {
+   "a": "mercury",
+   "b": "pluto",
+   "type": "trine",
+   "orb": 5.53
+  },
+  {
+   "a": "mars",
+   "b": "jupiter",
+   "type": "trine",
+   "orb": 5.65
+  },
+  {
+   "a": "moon",
+   "b": "neptune",
+   "type": "conjunction",
+   "orb": 6.46
+  },
+  {
+   "a": "moon",
+   "b": "mars",
+   "type": "square",
+   "orb": 7.62
+  },
+  {
+   "a": "moon",
+   "b": "uranus",
+   "type": "conjunction",
+   "orb": 7.78
+  },
+  {
+   "a": "sun",
+   "b": "saturn",
+   "type": "trine",
+   "orb": 8.55
+  },
+  {
+   "a": "moon",
+   "b": "mercury",
+   "type": "opposition",
+   "orb": 9.5
+  }
+ ],
+ "city": {
+  "id": 3186886,
+  "name": "Zagreb",
+  "country": "HR",
+  "tz": "Europe/Zagreb"
+ }
+}

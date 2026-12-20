@@ -79,6 +79,11 @@ function init(cfg: any) {
       const n = document.createElement(tag); n.className = cls; n.textContent = text; box.append(n);
     }
     box.append(button());
+    if (cfg.card.sample) { // a whole report to look at, in a new tab so the calculated chart stays
+      const a = document.createElement('a');
+      a.className = 'rsample'; a.href = cfg.card.sample.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `${cfg.card.sample.label} ›`;
+      box.append(a);
+    }
     return box;
   }
   /** After the free reading: the question it leaves open for this very chart, which the report answers. */

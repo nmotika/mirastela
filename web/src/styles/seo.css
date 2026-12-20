@@ -49,6 +49,7 @@
 .rcard .ek { font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .rcard .rprice { color: var(--ink); font-weight: 600; }
 .rcard .btn { margin-top: 4px; }
+.rcard .rsample { justify-self: center; padding: 10px; font-size: 15px; }
 .cres .note { color: var(--muted); font-size: 14px; }
 @media (min-width: 900px) {
   .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }

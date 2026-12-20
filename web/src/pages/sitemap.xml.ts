@@ -6,6 +6,7 @@ import { GIFT } from '../i18n/lang/gift';
 import { TRUST } from '../i18n/lang/trust';
 import { PARTNER } from '../i18n/lang/partner';
 import { NATAL } from '../i18n/lang/natal';
+import { SAMPLE } from '../i18n/lang/sample';
 import { SIGN_KEYS, page, hasAny } from '../lib/seo';
 
 const SITE = 'https://mirastela.com';
@@ -29,6 +30,7 @@ export function GET() {
   (['year', 'signs', 'compat', 'calc'] as const).forEach(hub);
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${SEO2[l].moonSlug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.filter((l) => NATAL[l]).map((l) => [l, `${NATAL[l]!.slug}/`])));
+  evergreen.push(Object.fromEntries(LOCALES.filter((l) => SAMPLE[l]).map((l) => [l, `${SAMPLE[l]!.slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${GIFT[l].slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${PARTNER[l].slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${TRUST[l].slug}/`])));
