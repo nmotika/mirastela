@@ -1,13 +1,14 @@
 ---
-// Generated evergreen pages: yearly forecast per sign, sign profile, compatibility of two signs.
+// Generated evergreen pages: yearly forecast per sign (with the longer love and work texts) and sign profile.
+// Pairs of signs are shown on the compatibility hub; their old pages answer 410 in the Worker.
 import YearMonths from '../../../components/YearMonths.astro';
 import YearDates from '../../../components/YearDates.astro';
 import SeoArticle from '../../../components/SeoArticle.astro';
-import { LOCALES, type Lang } from '../../../i18n/config';
+import { LOCALES, articleIndexed, type Lang } from '../../../i18n/config';
 import { t, fill } from '../../../i18n';
 import { SEO } from '../../../i18n/lang/seo';
 import { SIGN_GLYPHS, signRangeShort } from '../../../scripts/zodiac';
-import { SIGN_KEYS, page, langsWith, pairKey, signSlug, pairSlug, pathsFor, subPath, type Kind, type Page } from '../../../lib/seo';
+import { SIGN_KEYS, page, langsWith, pairKey, signSlug, pathsFor, type Page } from '../../../lib/seo';
 import { SEO2 } from '../../../i18n/lang/seo2';
 
 const RULERS = [['mars'], ['venus'], ['mercury'], ['moon'], ['sun'], ['mercury'], ['venus'], ['pluto', 'mars'], ['jupiter'], ['saturn'], ['uranus', 'saturn'], ['neptune', 'jupiter']];
@@ -19,57 +20,53 @@ export function getStaticPaths() {
     for (let i = 0; i < 12; i++) {
       if (page('year', lang, SIGN_KEYS[i])) out.push({ params: { lang, hub: S.slugs.year, item: signSlug(lang, i) }, props: { kind: 'year', a: i, b: i } });
       if (page('signs', lang, SIGN_KEYS[i])) out.push({ params: { lang, hub: S.slugs.signs, item: signSlug(lang, i) }, props: { kind: 'signs', a: i, b: i } });
-      for (let j = i; j < 12; j++) {
-        if (page('compat', lang, pairKey(i, j))) out.push({ params: { lang, hub: S.slugs.compat, item: pairSlug(lang, i, j) }, props: { kind: 'compat', a: i, b: j } });
-      }
     }
   }
   return out;
 }
 
 const lang = Astro.params.lang as Lang;
-const { kind, a, b } = Astro.props as { kind: 'year' | 'signs' | 'compat'; a: number; b: number };
+const { kind, a } = Astro.props as { kind: 'year' | 'signs'; a: number };
 const S = SEO[lang];
 const d = t(lang);
 const signs = d.astro.signs;
-const key = kind === 'compat' ? pairKey(a, b) : SIGN_KEYS[a];
+const key = SIGN_KEYS[a];
 const P = page(kind, lang, key) as Page;
-const sub = (l: Lang) => (kind === 'compat' ? pairSlug(l, a, b) : signSlug(l, a));
+const sub = (l: Lang) => signSlug(l, a);
 const paths = pathsFor(kind, sub, key);
-const alts = langsWith(kind, key);
+const alts = langsWith(kind, key).filter(articleIndexed);
 const hubUrl = `/${lang}/${S.slugs[kind]}/`;
 const home: [string, string] = ['Mirastela', `/${lang}/`];
 
-let title = '', h1 = '', hubName = '', sections: { h: string; text: string }[] = [];
+let title = '', h1 = '', hubName = '', sections: { h: string; text: string; subs?: { h: string; text: string }[] }[] = [];
 if (kind === 'year') {
   title = fill(S.year.title, { sign: signs[a] }); h1 = fill(S.year.h1, { sign: signs[a] }); hubName = S.year.nav;
-  sections = (['overview', 'love', 'work', 'money', 'growth', 'dates', 'advice'] as const).map((k) => ({ h: S.year.h[k], text: P[k] }));
-} else if (kind === 'signs') {
+  // The longer love and work texts used to be sub-pages; they are sections here since Dec 2026.
+  const L = page('love', lang, key), W = page('work', lang, key), LH = SEO2[lang].love.h, WH = SEO2[lang].work.h;
+  sections = [
+    { h: S.year.h.overview, text: P.overview },
+    L ? { h: S.year.h.love, text: L.overview, subs: (['single', 'couple', 'periods'] as const).map((k) => ({ h: LH[k], text: L[k] })) } : { h: S.year.h.love, text: P.love },
+    W ? { h: S.year.h.work, text: W.overview, subs: (['career', 'periods'] as const).map((k) => ({ h: WH[k], text: W[k] })) } : { h: S.year.h.work, text: P.work },
+    { h: S.year.h.money, text: W?.money ?? P.money },
+    ...(['growth', 'dates', 'advice'] as const).map((k) => ({ h: S.year.h[k], text: P[k] })),
+  ];
+} else {
   title = fill(S.signs.title, { sign: signs[a] }); h1 = fill(S.signs.h1, { sign: signs[a] }); hubName = S.signs.nav;
   sections = (['personality', 'strengths', 'challenges', 'love', 'work', 'friendship', 'advice'] as const).map((k) => ({ h: S.signs.h[k], text: P[k] }));
-} else {
-  title = fill(S.compat.title, { a: signs[a], b: signs[b] }); h1 = fill(S.compat.h1, { a: signs[a], b: signs[b] }); hubName = S.compat.nav;
-  sections = (['overall', 'love', 'sex', 'friendship', 'work', 'challenges', 'advice'] as const).map((k) => ({ h: S.compat.h[k], text: P[k] }));
 }
-const glyphs = kind === 'compat' ? [SIGN_GLYPHS[a], SIGN_GLYPHS[b]] : [SIGN_GLYPHS[a]];
-const crumbs: [string, string][] = [home, [hubName, hubUrl], [kind === 'compat' ? `${signs[a]} + ${signs[b]}` : signs[a], `/${lang}/${paths[lang]}`]];
+const glyphs = [SIGN_GLYPHS[a]];
+const crumbs: [string, string][] = [home, [hubName, hubUrl], [signs[a], `/${lang}/${paths[lang]}`]];
 
-// Related links: other pages about the same sign(s) that exist in this language.
+// Related links: other pages about the same sign that exist in this language.
 const rel: { href: string; label: string; g: string }[] = [];
 const signA = SIGN_KEYS[a];
-// Sub-pages first: love and work for this sign's year, friendship for this pair.
-if (kind === 'year') for (const k of ['love', 'work'] as const) {
-  if (page(k, lang, signA)) rel.push({ href: `/${lang}/${subPath(k, lang, a, a)}`, label: fill(SEO2[lang][k].h1, { sign: signs[a] }), g: SIGN_GLYPHS[a] });
-}
-if (kind === 'compat' && page('friend', lang, key)) rel.push({ href: `/${lang}/${subPath('friend', lang, a, b)}`, label: fill(SEO2[lang].friend.h1, { a: signs[a], b: signs[b] }), g: `${SIGN_GLYPHS[a]}${SIGN_GLYPHS[b]}` });
 if (kind !== 'year' && page('year', lang, signA)) rel.push({ href: `/${lang}/${S.slugs.year}/${signSlug(lang, a)}/`, label: fill(S.year.h1, { sign: signs[a] }), g: SIGN_GLYPHS[a] });
 if (kind !== 'signs' && page('signs', lang, signA)) rel.push({ href: `/${lang}/${S.slugs.signs}/${signSlug(lang, a)}/`, label: fill(S.signs.h1, { sign: signs[a] }), g: SIGN_GLYPHS[a] });
-if (kind === 'compat' && a !== b && page('signs', lang, SIGN_KEYS[b])) rel.push({ href: `/${lang}/${S.slugs.signs}/${signSlug(lang, b)}/`, label: fill(S.signs.h1, { sign: signs[b] }), g: SIGN_GLYPHS[b] });
 rel.push({ href: `/${lang}/${d.horo.slug}/${signSlug(lang, a)}/`, label: fill(d.horo.signH1, { sign: signs[a] }), g: SIGN_GLYPHS[a] });
 const matches = kind === 'signs' ? [...Array(12).keys()].map((j) => ({ j, ok: !!page('compat', lang, pairKey(a, j)) })) : [];
 const yearSigns = kind === 'year' ? [...Array(12).keys()].filter((j) => j !== a && page('year', lang, SIGN_KEYS[j])) : [];
 ---
-<SeoArticle lang={lang} paths={paths} alts={alts} title={title} description={P.summary} h1={h1} crumbs={crumbs} glyphs={glyphs} lead={P.summary} sections={sections} faq={P.faq} noindex={kind === 'compat'}>
+<SeoArticle lang={lang} paths={paths} alts={alts} title={title} description={P.summary} h1={h1} crumbs={crumbs} glyphs={glyphs} lead={P.summary} sections={sections} faq={P.faq} noindex={!articleIndexed(lang)}>
   {kind === 'year' && <YearDates slot="facts" lang={lang} sign={a} />}
   {kind === 'year' && <YearMonths slot="after" lang={lang} sign={a} signKey={SIGN_KEYS[a]} />}
   {kind === 'signs' && (
@@ -86,7 +83,7 @@ const yearSigns = kind === 'year' ? [...Array(12).keys()].filter((j) => j !== a 
         <h2>{fill(S.signs.h.matches, { sign: signs[a] })}</h2>
         <nav class="ctable">
           {matches.map(({ j, ok }) => ok
-            ? <a href={`/${lang}/${S.slugs.compat}/${pairSlug(lang, a, j)}/`}><span class="gl" aria-hidden="true">{SIGN_GLYPHS[a]}{SIGN_GLYPHS[j]}</span>{signs[a]} + {signs[j]}</a>
+            ? <a href={`/${lang}/${S.slugs.compat}/#${Math.min(a, j)}-${Math.max(a, j)}`}><span class="gl" aria-hidden="true">{SIGN_GLYPHS[a]}{SIGN_GLYPHS[j]}</span>{signs[a]} + {signs[j]}</a>
             : <span class="soon" />)}
         </nav>
       </section>

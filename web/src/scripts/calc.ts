@@ -1,10 +1,10 @@
-// Free Ascendant and Moon sign calculator (an SEO tool page). Uses the same API as the funnel and,
+// Free Ascendant, Moon sign and natal chart calculators (tool pages). Uses the same API as the funnel and,
 // on the way to the funnel, hands over the birth data so the visitor does not type it again.
 import { SIGN_GLYPHS } from './zodiac';
 import { fill } from '../i18n/fill';
+import { natalNodes, type FullChart } from './natal';
 
 interface City { id: number; name: string; country: string; countryName: string; tz: string }
-interface Chart { timeKnown: boolean; planets: { id: string; signIndex: number }[]; angles: { asc: { signIndex: number } } | null }
 
 // Astro bundles page scripts per route, so this also loads on the other hubs: run only on the calculator.
 const dataEl = document.getElementById('calc-data');
@@ -74,21 +74,21 @@ function init(cfg: any) {
     try {
       const res = await fetch('/api/chart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, time, cityId: city.id }) });
       if (!res.ok) throw new Error(String(res.status));
-      const c: Chart = await res.json();
+      const c: FullChart = await res.json();
       const A = cfg.astro;
       const sun = c.planets.find((p) => p.id === 'sun')!.signIndex;
       const moon = c.planets.find((p) => p.id === 'moon')!.signIndex;
       const out = $('cRes');
       const sunItem = item(SIGN_GLYPHS[sun], S.sun, A.signs[sun], fill(cfg.p1, { signIn: A.signIn[sun], trait: A.traits[sun] }));
       // On the Moon sign page the Moon comes first, with a short reading of the Moon in that sign.
-      const nodes: HTMLElement[] = cfg.mode === 'moon'
+      const nodes: HTMLElement[] = cfg.mode === 'natal' ? natalNodes(c, cfg, item) : cfg.mode === 'moon'
         ? [item(SIGN_GLYPHS[moon], S.moon, A.signs[moon], `${S.explain.moon} ${fill(cfg.p3, { moonIn: A.signIn[moon], moonTrait: A.traits[moon] })}`), sunItem]
         : [sunItem, item(SIGN_GLYPHS[moon], S.moon, A.signs[moon], S.explain.moon)];
-      if (c.timeKnown && c.angles) nodes.push(item(SIGN_GLYPHS[c.angles.asc.signIndex], S.asc, A.signs[c.angles.asc.signIndex], S.explain.asc));
+      if (cfg.mode !== 'natal' && c.timeKnown && c.angles) nodes.push(item(SIGN_GLYPHS[c.angles.asc.signIndex], S.asc, A.signs[c.angles.asc.signIndex], S.explain.asc));
       const notes = c.timeKnown ? [] : [S.ascNeedsTime, S.moonUnsure];
       for (const n of notes) { const p = document.createElement('p'); p.className = 'note'; p.textContent = n; nodes.push(p); }
       const go = document.createElement('a');
-      go.className = 'btn'; go.href = cfg.start; go.textContent = document.querySelector('.pcta .btn')?.textContent ?? 'Start';
+      go.className = 'btn'; go.href = cfg.start; go.textContent = cfg.natal?.cta ?? document.querySelector('.pcta .btn')?.textContent ?? 'Start';
       go.addEventListener('click', () => {
         // Hand the birth data over to the funnel (same tab, same storage it uses itself).
         try { sessionStorage.setItem('mirastela-funnel', JSON.stringify({ focus: [], date, time, city })); } catch { /* ignore */ }
@@ -96,6 +96,8 @@ function init(cfg: any) {
       nodes.push(go);
       out.replaceChildren(...nodes);
       out.hidden = false;
+      const example = document.getElementById('natalExample');
+      if (example) example.hidden = true;
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       showErr(S.error);

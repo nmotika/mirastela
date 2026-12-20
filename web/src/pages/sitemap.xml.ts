@@ -1,44 +1,41 @@
-import { LOCALES, type Lang } from '../i18n/config';
+import { LOCALES, ARTICLE_LOCALES, articleIndexed, type Lang } from '../i18n/config';
 import { t } from '../i18n';
 import { SEO } from '../i18n/lang/seo';
 import { SEO2 } from '../i18n/lang/seo2';
 import { GIFT } from '../i18n/lang/gift';
 import { TRUST } from '../i18n/lang/trust';
 import { PARTNER } from '../i18n/lang/partner';
-import { SIGN_KEYS, page, hasAny, pairKey, pairSlug, subPath, type Kind } from '../lib/seo';
+import { NATAL } from '../i18n/lang/natal';
+import { SIGN_KEYS, page, hasAny } from '../lib/seo';
 
 const SITE = 'https://mirastela.com';
 
-/** Indexable pages only: home, daily horoscope and sign pages, evergreen pages and the calculator, with hreflang alternates. */
+/** Indexable pages only, with hreflang alternates: home and the tools in every language, articles in ARTICLE_LOCALES. */
 export function GET() {
   const groups: Record<Lang, string>[] = [];
   const per = (f: (l: Lang) => string) => Object.fromEntries(LOCALES.map((l) => [l, f(l)])) as Record<Lang, string>;
   groups.push(per(() => ''));
   groups.push(per((l) => `${t(l).horo.slug}/`));
   for (let i = 0; i < 12; i++) groups.push(per((l) => `${t(l).horo.slug}/${t(l).horo.signSlugs[i]}/`));
-  const urls = groups.flatMap((g) => LOCALES.map((l) => {
-    const alts = LOCALES.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}/${a}/${g[a]}"/>`).join('');
+  const urls = groups.flatMap((g) => (g.en === '' ? LOCALES : ARTICLE_LOCALES).map((l) => {
+    const alts = (g.en === '' ? LOCALES : ARTICLE_LOCALES).map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}/${a}/${g[a]}"/>`).join('');
     const daily = g[l] !== '';
-    const xdef = g.en === '' ? `${SITE}/` : `${SITE}/en/${g.en}`;
-    return `<url><loc>${SITE}/${l}/${g[l]}</loc>${daily ? '<changefreq>daily</changefreq>' : ''}${alts}<xhtml:link rel="alternate" hreflang="x-default" href="${xdef}"/></url>`;
+    return `<url><loc>${SITE}/${l}/${g[l]}</loc>${daily ? '<changefreq>daily</changefreq>' : ''}${alts}${daily ? '' : `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`}</url>`;
   }));
   urls.unshift(`<url><loc>${SITE}/</loc>${LOCALES.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${SITE}/${a}/"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/></url>`);
   // Evergreen pages: only languages where the page exists are listed as alternates.
   const evergreen: Partial<Record<Lang, string>>[] = [];
-  const hub = (k: 'year' | 'signs' | 'compat' | 'calc') => evergreen.push(Object.fromEntries(LOCALES.filter((l) => k === 'calc' || hasAny(k, l)).map((l) => [l, `${SEO[l].slugs[k]}/`])));
+  const hub = (k: 'year' | 'signs' | 'compat' | 'calc') => evergreen.push(Object.fromEntries(LOCALES.filter((l) => k === 'calc' || (articleIndexed(l) && hasAny(k, l))).map((l) => [l, `${SEO[l].slugs[k]}/`])));
   (['year', 'signs', 'compat', 'calc'] as const).forEach(hub);
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${SEO2[l].moonSlug}/`])));
+  evergreen.push(Object.fromEntries(LOCALES.filter((l) => NATAL[l]).map((l) => [l, `${NATAL[l]!.slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${GIFT[l].slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${PARTNER[l].slug}/`])));
   evergreen.push(Object.fromEntries(LOCALES.map((l) => [l, `${TRUST[l].slug}/`])));
   for (let i = 0; i < 12; i++) {
     for (const k of ['year', 'signs'] as const) {
-      evergreen.push(Object.fromEntries(LOCALES.filter((l) => page(k, l, SIGN_KEYS[i])).map((l) => [l, `${SEO[l].slugs[k]}/${t(l).horo.signSlugs[i]}/`])));
+      evergreen.push(Object.fromEntries(ARTICLE_LOCALES.filter((l) => page(k, l, SIGN_KEYS[i])).map((l) => [l, `${SEO[l].slugs[k]}/${t(l).horo.signSlugs[i]}/`])));
     }
-    for (const k of ['love', 'work'] as const) {
-      evergreen.push(Object.fromEntries(LOCALES.filter((l) => page(k, l, SIGN_KEYS[i])).map((l) => [l, subPath(k, l, i, i)])));
-    }
-    // Pair pages (compat, friend) are noindex since Nov 2026: too many near-identical pages for a young domain.
   }
   for (const g of evergreen.filter((x) => Object.keys(x).length)) {
     const ls = Object.keys(g) as Lang[];

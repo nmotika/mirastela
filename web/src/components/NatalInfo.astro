@@ -1,0 +1,48 @@
+---
+// Everything below the form on the free natal chart page: a labelled example and how to read a chart.
+import type { Lang } from '../i18n/config';
+import { t, fill } from '../i18n';
+import { NATAL } from '../i18n/lang/natal';
+import { SEO } from '../i18n/lang/seo';
+import { SEO2 } from '../i18n/lang/seo2';
+import { TRUST } from '../i18n/lang/trust';
+import { wheelSvg, SAMPLE_WHEEL } from '../scripts/wheel';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const N = NATAL[lang]!, I = N.info, A = t(lang).astro;
+---
+<div id="natalExample" class="ntext">
+  <h2 class="sf">{I.example}</h2>
+  <div class="nwheel" set:html={wheelSvg(SAMPLE_WHEEL, { size: 420, label: I.example, still: true })} />
+  <p>{I.exampleNote}</p>
+</div>
+<div class="ntext">
+  <h2 class="sf">{I.whatH}</h2>
+  {I.what.map((p) => <p>{p}</p>)}
+  <h2 class="sf">{I.readH}</h2>
+  <p>{I.readIntro}</p>
+  <ol>{I.read.map(([a, b]) => <li><strong>{a}</strong> {b}</li>)}</ol>
+  <h2 class="sf">{I.housesH}</h2>
+  <p>{I.houses}</p>
+  <ol>{A.houseTopics.map((topic) => <li>{fill(I.houseLabel, { topic })}</li>)}</ol>
+  <h2 class="sf">{I.aspectsH}</h2>
+  <ul>{I.aspects.map(([a, b]) => <li><strong>{a}:</strong> {b}</li>)}</ul>
+  <h2 class="sf">{I.noTimeH}</h2>
+  <p>{I.noTime}</p>
+  <h2 class="sf">{I.howH}</h2>
+  <p>{I.how}</p>
+  <p><a href={`/${lang}/${TRUST[lang].slug}/`}>{I.more} ›</a></p>
+</div>
+<section class="faq">
+  <h2 class="sf">{N.faqH}</h2>
+  {N.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+</section>
+<section class="rel">
+  <h2>{SEO[lang].readAlso}</h2>
+  <nav class="pills">
+    <a class="sgp" href={`/${lang}/${SEO[lang].slugs.calc}/`}>{SEO[lang].calc.nav}</a>
+    <a class="sgp" href={`/${lang}/${SEO2[lang].moonSlug}/`}>{SEO2[lang].moon.nav}</a>
+    <a class="sgp" href={`/${lang}/${SEO[lang].slugs.signs}/`}>{SEO[lang].signs.nav}</a>
+  </nav>
+</section>

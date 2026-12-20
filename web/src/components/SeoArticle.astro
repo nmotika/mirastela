@@ -12,7 +12,7 @@ import '../styles/seo.css';
 
 interface Props {
   lang: Lang; paths: Record<Lang, string>; alts: Lang[]; title: string; description: string; h1: string;
-  crumbs: [string, string][]; glyphs: string[]; lead?: string; sections: { h: string; text: string }[]; faq?: Faq[]; noindex?: boolean;
+  crumbs: [string, string][]; glyphs: string[]; lead?: string; sections: { h: string; text: string; subs?: { h: string; text: string }[] }[]; faq?: Faq[]; noindex?: boolean;
 }
 const { lang, paths, alts, title, description, h1, crumbs, glyphs, lead, sections, faq = [], noindex = false } = Astro.props;
 const S = SEO[lang];
@@ -35,7 +35,8 @@ const ld = ldJson([articleLd(h1, description, url, lang), crumbsLd(crumbs), ...(
     <slot name="facts" />
     <article class="hread ready sart">
       {sections.filter((s) => s.text).map((s) => (
-        <div class="rd"><h2>{s.h}</h2>{paragraphs(s.text).map((p) => <p>{p}</p>)}</div>
+        <div class="rd"><h2>{s.h}</h2>{paragraphs(s.text).map((p) => <p>{p}</p>)}
+          {(s.subs ?? []).filter((x) => x.text).map((x) => <><h3>{x.h}</h3>{paragraphs(x.text).map((p) => <p>{p}</p>)}</>)}</div>
       ))}
     </article>
     <slot name="after" />

@@ -4,7 +4,8 @@ import Consent from '../components/Consent.astro';
 import { LOCALES, INTL, type Lang } from '../i18n/config';
 interface Props { lang: Lang; path: string; paths?: Record<Lang, string>; title: string; description: string; noindex?: boolean; alts?: Lang[] }
 const { lang, path, paths, title, description, noindex, alts } = Astro.props;
-const altLangs: readonly Lang[] = alts ?? LOCALES; // languages this page exists in (generated pages may lag in some)
+// Languages this page exists in (generated pages may lag in some). Alternates are listed only between indexable pages.
+const altLangs: readonly Lang[] = noindex ? [] : alts ?? LOCALES;
 const at = (l: Lang) => paths?.[l] ?? path; // localized slugs differ per language
 const site = 'https://mirastela.com';
 ---
@@ -19,7 +20,7 @@ const site = 'https://mirastela.com';
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={`${site}/${lang}/${at(lang)}`} />
   {altLangs.map((l) => <link rel="alternate" hreflang={l} href={`${site}/${l}/${at(l)}`} />)}
-  {path === '' ? <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+  {noindex ? null : path === '' ? <link rel="alternate" hreflang="x-default" href={`${site}/`} />
     : altLangs.includes('en') && <link rel="alternate" hreflang="x-default" href={`${site}/en/${at('en')}`} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#0B1020" />

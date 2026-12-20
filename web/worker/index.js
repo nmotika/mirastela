@@ -55,6 +55,23 @@ const SECURITY = {
   'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
 };
 
+// Pages taken down in Dec 2026 (index clean-up). Slugs must match web/src/i18n/lang/seo.ts and seo2.ts.
+//   pairs of signs (and their friendship sub-pages) -> 410, with a link to the compatibility tool
+//   love / work sub-pages of the yearly forecast -> 301 to the sign's yearly page, where the text is now
+const COMPAT = { pl: 'zgodnosc-znakow', hr: 'slaganje-znakova', sl: 'ujemanje-znamenj', ro: 'compatibilitate-zodii', cs: 'kompatibilita-znameni', hu: 'csillagjegyek-osszeillese', de: 'sternzeichen-kompatibilitaet', fr: 'compatibilite-amoureuse', it: 'affinita-di-coppia', es: 'compatibilidad-de-signos', en: 'compatibility' };
+const YEAR_SUB = { pl: ['milosc', 'praca'], hr: ['ljubav', 'posao'], sl: ['ljubezen', 'delo'], ro: ['dragoste', 'cariera'], cs: ['laska', 'prace'], hu: ['szerelem', 'munka'], de: ['liebe', 'beruf'], fr: ['amour', 'travail'], it: ['amore', 'lavoro'], es: ['amor', 'trabajo'], en: ['love', 'career'] };
+function removed(url) {
+  const [lang, hub, item, sub, extra] = url.pathname.split('/').filter(Boolean);
+  if (!item || extra || !COMPAT[lang]) return null;
+  if (hub === COMPAT[lang]) {
+    const to = `/${lang}/${hub}/`;
+    return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>410 · Mirastela</title></head><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#0B1020;color:#F3EEE3;font:18px system-ui"><p>410</p><a style="color:#D9B26A" href="${to}">mirastela.com${to}</a></body></html>`,
+      { status: 410, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+  }
+  if (sub && /-\d{4}$/.test(hub) && YEAR_SUB[lang].includes(sub)) return Response.redirect(new URL(`/${lang}/${hub}/${item}/`, url).toString(), 301);
+  return null;
+}
+
 async function proxyApi(request, env) {
   const url = new URL(request.url);
   const target = env.API_ORIGIN.replace(/\/$/, '') + url.pathname + url.search;
@@ -118,6 +135,8 @@ async function handle(request, env, ctx) {
   }
   if (url.pathname.startsWith('/api/')) return proxyApi(request, env);
   if (REDIRECTS[url.pathname]) return Response.redirect(new URL(REDIRECTS[url.pathname] + url.search, url).toString(), 301);
+  const gone = removed(url);
+  if (gone) return gone;
   // Root: send visitors to their browser language; others (and crawlers) get the language list.
   if (url.pathname === '/' && request.method === 'GET') {
     const lang = pickLang(request.headers.get('accept-language') || '');

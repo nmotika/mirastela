@@ -7,6 +7,7 @@ import { SEO2 } from '../i18n/lang/seo2';
 import { GIFT } from '../i18n/lang/gift';
 import { TRUST } from '../i18n/lang/trust';
 import { PARTNER } from '../i18n/lang/partner';
+import { NATAL } from '../i18n/lang/natal';
 import { hasAny } from '../lib/seo';
 interface Props { lang: Lang; path: string; paths?: Record<Lang, string> }
 const { lang, path, paths } = Astro.props;
@@ -19,6 +20,7 @@ const SOCIAL: Partial<Record<Lang, [string, string][]>> = {
   hr: [['Facebook', 'https://www.facebook.com/mirastela.hrvatska']],
 };
 const astro = [
+  ...(NATAL[lang] ? [[NATAL[lang]!.nav, `/${lang}/${NATAL[lang]!.slug}/`]] : []),
   ...(['year', 'signs', 'compat'] as const).filter((k) => hasAny(k, lang)).map((k) => [S[k].nav, `/${lang}/${S.slugs[k]}/`]),
   [S.calc.nav, `/${lang}/${S.slugs.calc}/`],
   [SEO2[lang].moon.nav, `/${lang}/${SEO2[lang].moonSlug}/`],

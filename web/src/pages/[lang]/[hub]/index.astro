@@ -1,36 +1,42 @@
 ---
-// Hubs of the evergreen pages (yearly forecast, signs, compatibility) and the Ascendant calculator.
+// Hubs of the evergreen pages (yearly forecast, signs, compatibility) and the tools: Ascendant, Moon sign
+// and the free natal chart (only in the languages of i18n/lang/natal.ts).
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import { LOCALES, type Lang } from '../../../i18n/config';
+import { LOCALES, articleIndexed, type Lang } from '../../../i18n/config';
 import { t, fill } from '../../../i18n';
 import { SEO } from '../../../i18n/lang/seo';
 import { SEO2 } from '../../../i18n/lang/seo2';
+import { NATAL } from '../../../i18n/lang/natal';
+import NatalInfo from '../../../components/NatalInfo.astro';
 import { SIGN_GLYPHS, signRangeShort } from '../../../scripts/zodiac';
-import { SIGN_KEYS, page, hasAny, pairKey, signSlug, pairSlug, ldJson, crumbsLd } from '../../../lib/seo';
+import { SIGN_KEYS, page, hasAny, signSlug, ldJson, crumbsLd, faqLd } from '../../../lib/seo';
 import '../../../styles/horo.css';
 import '../../../styles/seo.css';
 
-type Hub = 'year' | 'signs' | 'compat' | 'calc' | 'moon';
-const tool = (k: Hub) => k === 'calc' || k === 'moon';
-const hubSlug = (l: Lang, k: Hub) => (k === 'moon' ? SEO2[l].moonSlug : SEO[l].slugs[k]);
+type Hub = 'year' | 'signs' | 'compat' | 'calc' | 'moon' | 'natal';
+const tool = (k: Hub) => k === 'calc' || k === 'moon' || k === 'natal';
+const hubSlug = (l: Lang, k: Hub) => (k === 'natal' ? NATAL[l]?.slug ?? '' : k === 'moon' ? SEO2[l].moonSlug : SEO[l].slugs[k]);
 export function getStaticPaths() {
-  const tool = (k: Hub) => k === 'calc' || k === 'moon';
-  const hubSlug = (l: Lang, k: Hub) => (k === 'moon' ? SEO2[l].moonSlug : SEO[l].slugs[k]);
-  return LOCALES.flatMap((lang) => (['year', 'signs', 'compat', 'calc', 'moon'] as Hub[])
-    .filter((kind) => tool(kind) || hasAny(kind as 'year', lang))
-    .map((kind) => ({ params: { lang, hub: hubSlug(lang, kind) }, props: { kind } })));
+  const slug = (l: Lang, k: Hub) => (k === 'natal' ? NATAL[l]!.slug : k === 'moon' ? SEO2[l].moonSlug : SEO[l].slugs[k]);
+  return LOCALES.flatMap((lang) => (['year', 'signs', 'compat', 'calc', 'moon', 'natal'] as Hub[])
+    .filter((kind) => (kind === 'natal' ? !!NATAL[lang] : kind === 'calc' || kind === 'moon' || hasAny(kind as 'year', lang)))
+    .map((kind) => ({ params: { lang, hub: slug(lang, kind) }, props: { kind } })));
 }
 const lang = Astro.params.lang as Lang;
 const { kind } = Astro.props as { kind: Hub };
 const S = SEO[lang];
 const d = t(lang);
 const signs = d.astro.signs;
-const alts = LOCALES.filter((l) => tool(kind) || hasAny(kind as 'year', l));
-const paths = Object.fromEntries(LOCALES.map((l) => [l, alts.includes(l) ? `${hubSlug(l, kind)}/` : ''])) as Record<Lang, string>;
+const exists = LOCALES.filter((l) => (kind === 'natal' ? !!NATAL[l] : tool(kind) || hasAny(kind as 'year', l)));
+const alts = tool(kind) ? exists : exists.filter(articleIndexed);
+const noindex = !tool(kind) && !articleIndexed(lang);
+const paths = Object.fromEntries(LOCALES.map((l) => [l, exists.includes(l) ? `${hubSlug(l, kind)}/` : ''])) as Record<Lang, string>;
 const H = tool(kind) ? null : S[kind as 'year' | 'signs' | 'compat'];
-const T = kind === 'moon' ? SEO2[lang].moon : S.calc;
+const N = kind === 'natal' ? NATAL[lang]! : null;
+const T = N ?? (kind === 'moon' ? SEO2[lang].moon : S.calc);
+const about = kind === 'moon' ? SEO2[lang].moon : S.calc;
 const title = tool(kind) ? T.title : H!.hubTitle;
 const desc = tool(kind) ? T.desc : H!.hubDesc;
 const h1 = tool(kind) ? T.h1 : H!.hubH1;
@@ -39,14 +45,12 @@ const otherTool = kind === 'moon' ? { href: `/${lang}/${S.slugs.calc}/`, label: 
 const app = tool(kind) ? [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: h1, description: desc, url: `https://mirastela.com/${lang}/${paths[lang]}`,
   inLanguage: lang, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'Mirastela', url: 'https://mirastela.com/' } }] : [];
-const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [nav, `/${lang}/${paths[lang]}`]]), ...app]);
-const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, start: `/${lang}/start/` });
+const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [nav, `/${lang}/${paths[lang]}`]]), ...app, ...(N ? [faqLd(N.faq)] : [])]);
+const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, natal: N?.ui, planets: N ? d.astro.planets : undefined, houseTopics: N ? d.astro.houseTopics : undefined, asc: d.astro.asc, start: `/${lang}/start/` });
 const hubLink = (i: number) => kind === 'compat' ? '' : (page(kind as 'year' | 'signs', lang, SIGN_KEYS[i]) ? `/${lang}/${S.slugs[kind]}/${signSlug(lang, i)}/` : '');
-const pairData = kind === 'compat' ? JSON.stringify(Object.fromEntries(
-  [...Array(12).keys()].flatMap((i) => [...Array(12).keys()].filter((j) => j >= i && page('compat', lang, pairKey(i, j))).map((j) => [`${i}-${j}`, `/${lang}/${S.slugs.compat}/${pairSlug(lang, i, j)}/`])),
-)) : '{}';
+const pairData = kind === 'compat' ? JSON.stringify({ url: `/data/compat/${lang}.json`, signs, h1: S.compat.h1, h: S.compat.h, error: S.calc.error }) : '{}';
 ---
-<Base lang={lang} path={paths[lang]} paths={paths} alts={alts} title={title} description={desc}>
+<Base lang={lang} path={paths[lang]} paths={paths} alts={alts} title={title} description={desc} noindex={noindex}>
   <script slot="head" type="application/ld+json" set:html={ld} />
   <div class="wrap"><Header lang={lang} path={paths[lang]} paths={paths} /></div>
   <main class="horo hwrap seo">
@@ -74,16 +78,8 @@ const pairData = kind === 'compat' ? JSON.stringify(Object.fromEntries(
           <label>{S.compat.pickB}<select id="pb">{signs.map((s, i) => <option value={i} selected={i === 6}>{SIGN_GLYPHS[i]} {s}</option>)}</select></label>
           <button type="submit" class="btn">{S.compat.go}</button>
         </form>
-        {signs.map((s, i) => (
-          <section class="rel">
-            <h2>{fill(S.compat.with, { sign: s })}</h2>
-            <nav class="ctable">
-              {[...Array(12).keys()].filter((j) => page('compat', lang, pairKey(i, j))).map((j) => (
-                <a href={`/${lang}/${S.slugs.compat}/${pairSlug(lang, i, j)}/`}><span class="gl" aria-hidden="true">{SIGN_GLYPHS[i]}{SIGN_GLYPHS[j]}</span>{s} + {signs[j]}</a>
-              ))}
-            </nav>
-          </section>
-        ))}
+        <p class="mu" id="pairErr" role="alert" hidden></p>
+        <article class="hread ready sart pres" id="pairRes" aria-live="polite" hidden></article>
         <script type="application/json" id="pair-data" set:html={pairData} />
       </>
     )}
@@ -99,14 +95,17 @@ const pairData = kind === 'compat' ? JSON.stringify(Object.fromEntries(
           <label>{S.calc.place}<input type="text" id="cPlace" autocomplete="off" placeholder={S.calc.placeHint} role="combobox" aria-expanded="false" aria-controls="cList" /></label>
           <div class="opts" id="cList" role="listbox" hidden></div>
           <p class="err" id="cErr" hidden></p>
-          <button type="submit" class="btn" id="cGo">{S.calc.btn}</button>
+          <button type="submit" class="btn" id="cGo">{N?.ui.btn ?? S.calc.btn}</button>
         </form>
-        <div class="cres" id="cRes" aria-live="polite" hidden></div>
-        <section class="about">
-          <h2 class="sf">{T.aboutTitle}</h2>
-          <p class="mu">{T.about}</p>
-          <p><a href={otherTool.href}>{otherTool.label} ›</a></p>
-        </section>
+        <div class:list={["cres", { nres: !!N }]} id="cRes" aria-live="polite" hidden></div>
+        {N ? <NatalInfo lang={lang} /> : (
+          <section class="about">
+            <h2 class="sf">{about.aboutTitle}</h2>
+            <p class="mu">{about.about}</p>
+            <p><a href={otherTool.href}>{otherTool.label} ›</a></p>
+            {NATAL[lang] && <p><a href={`/${lang}/${NATAL[lang]!.slug}/`}>{NATAL[lang]!.h1} ›</a></p>}
+          </section>
+        )}
         <script type="application/json" id="calc-data" set:html={calcData} />
       </>
     )}

@@ -1,6 +1,12 @@
 export const LOCALES = ['pl', 'hr', 'sl', 'ro', 'cs', 'hu', 'de', 'fr', 'it', 'es', 'en'] as const;
 export type Lang = (typeof LOCALES)[number];
 
+/** Languages whose articles (daily, yearly, signs, compatibility) stay in the Google index. The rest are
+ *  noindex since Dec 2026: 2,500 generated pages in 11 languages were too many for a young domain.
+ *  Landing pages and the calculators are indexed in every language. */
+export const ARTICLE_LOCALES: readonly Lang[] = ['hr', 'sl', 'pl'];
+export const articleIndexed = (l: Lang) => ARTICLE_LOCALES.includes(l);
+
 /** Native names, shown in the language switcher. */
 export const LANG_NAMES: Record<Lang, string> = {
   pl: 'Polski', hr: 'Hrvatski', sl: 'Slovenščina', ro: 'Română',

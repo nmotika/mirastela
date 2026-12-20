@@ -51,3 +51,22 @@
   .pairpick .btn { grid-column: auto; width: auto; padding: 14px 28px; }
 }
 .seo .byline { font-size: 14px; text-align: center; margin: -4px 0 16px; }
+
+.sart .rd h3 { font: 600 17px/1.4 var(--sans); margin: 14px 0 0; }
+.pres { margin: 0 0 8px; }
+.pres h2.sf { font: 500 26px/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--paper-ink); }
+.nres { display: grid; gap: 16px; margin: 22px 0 0; }
+.nwheel { display: flex; justify-content: center; }
+.nwheel svg { width: min(100%, 420px); height: auto; }
+.ntab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ntab caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
+.ntab th, .ntab td { text-align: left; padding: 10px 8px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.ntab thead th { font-size: 12px; color: var(--muted); border-top: 0; }
+.ntab .gl { color: var(--gold); margin-right: 6px; }
+.nasp { list-style: none; margin: 0; padding: 0; }
+.nasp li { padding: 10px 0; border-top: 1px solid var(--line); }
+.ntext { display: grid; gap: 14px; padding: 36px 0 0; }
+.ntext h2 { font-size: 26px; }
+.ntext p, .ntext li { color: var(--muted); line-height: 1.65; }
+.ntext p strong, .ntext li strong { color: var(--ink); }
+.ntext ul, .ntext ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
