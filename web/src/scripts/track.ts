@@ -107,6 +107,15 @@ export function fbTrack(event: string, params: Record<string, unknown> = {}, eve
   }
 }
 
+const seen = new Set<string>();
+/** A step of the way to the report, for Google Analytics only and only after consent; once per page load. */
+export function gaStep(name: string) {
+  if (!marketingOk() || seen.has(name)) return;
+  seen.add(name);
+  loadPixel();
+  if (GA_ID) window.gtag?.('event', name);
+}
+
 function cookie(name: string): string {
   const m = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
   return m ? decodeURIComponent(m[1]) : '';

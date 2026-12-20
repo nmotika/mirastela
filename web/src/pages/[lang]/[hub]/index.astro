@@ -4,11 +4,12 @@
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import { LOCALES, articleIndexed, type Lang } from '../../../i18n/config';
+import { LOCALES, articleIndexed, formatPrice, type Lang } from '../../../i18n/config';
 import { t, fill } from '../../../i18n';
 import { SEO } from '../../../i18n/lang/seo';
 import { SEO2 } from '../../../i18n/lang/seo2';
 import { NATAL } from '../../../i18n/lang/natal';
+import { PATH } from '../../../i18n/lang/path';
 import NatalInfo from '../../../components/NatalInfo.astro';
 import { SIGN_GLYPHS, signRangeShort } from '../../../scripts/zodiac';
 import { SIGN_KEYS, page, hasAny, signSlug, ldJson, crumbsLd, faqLd } from '../../../lib/seo';
@@ -46,7 +47,9 @@ const app = tool(kind) ? [{ '@context': 'https://schema.org', '@type': 'WebAppli
   inLanguage: lang, applicationCategory: 'LifestyleApplication', operatingSystem: 'Any', isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'Mirastela', url: 'https://mirastela.com/' } }] : [];
 const ld = ldJson([crumbsLd([['Mirastela', `/${lang}/`], [nav, `/${lang}/${paths[lang]}`]]), ...app, ...(N ? [faqLd(N.faq)] : [])]);
-const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, natal: N?.ui, planets: N ? d.astro.planets : undefined, houseTopics: N ? d.astro.houseTopics : undefined, asc: d.astro.asc, start: `/${lang}/start/` });
+const W = PATH[lang];
+const card = { h: W.cardH, text: W.cardText, price: fill(W.cardPrice, { price: formatPrice(lang) }), btn: W.cardBtn };
+const calcData = JSON.stringify({ lang, mode: kind, s: S.calc, astro: { signs, signIn: d.astro.signIn, traits: d.astro.traits }, p1: d.teaser.p1, p3: d.teaser.p3, natal: N?.ui, planets: N ? d.astro.planets : undefined, houseTopics: N ? d.astro.houseTopics : undefined, asc: d.astro.asc, card, start: `/${lang}/start/` });
 const hubLink = (i: number) => kind === 'compat' ? '' : (page(kind as 'year' | 'signs', lang, SIGN_KEYS[i]) ? `/${lang}/${S.slugs[kind]}/${signSlug(lang, i)}/` : '');
 const pairData = kind === 'compat' ? JSON.stringify({ url: `/data/compat/${lang}.json`, signs, h1: S.compat.h1, h: S.compat.h, error: S.calc.error }) : '{}';
 ---

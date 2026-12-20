@@ -63,8 +63,6 @@ const es: BaseDict = {
   offer: {
     eyebrow: 'Resumen enviado a tu email',
     title: 'Tu carta natal está lista',
-    fragment: 'Un fragmento de tu informe',
-    lock: 'Continúa en el informe completo',
     incTitle: 'Qué incluye el informe completo',
     inc: [
       ['Sol, Luna y Ascendente', 'Una lectura detallada de tus tres pilares.'],
@@ -84,11 +82,7 @@ const es: BaseDict = {
     noTimeNote: 'Sin la hora de nacimiento no se calculan el Ascendente ni las casas.',
   },
   teaser: {
-    title: 'Sol {signIn}',
-    titleHouse: 'Sol {signIn}',
     p1: 'El Sol {signIn} describe a alguien que {trait}.',
-    p2House: 'En tu vida, esta energía se nota sobre todo en el área de {topic}. Ahí es donde la reconocerás con más facilidad.',
-    p2NoTime: 'Cómo se manifiesta esta energía depende de los demás planetas. El informe completo muestra cómo se relaciona con tu Luna y con el resto de tu carta.',
     p3: 'Lo que los demás rara vez ven: la Luna {moonIn} guarda las necesidades de alguien que {moonTrait}. Cuando no se atienden, aparece una inquietud difícil de nombrar.',
   },
   astro: {

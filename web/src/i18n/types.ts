@@ -1,6 +1,6 @@
 /**
  * One dictionary per language. Placeholders in {braces} are filled at runtime.
- * Teaser templates: {signIn} sign with preposition, {trait}, {house}, {topic}, {houseArt} (Hungarian article).
+ * Teaser templates: {signIn} sign with preposition, {trait}; {moonIn}, {moonTrait} for the Moon.
  */
 export interface Extra {
   coupon: { link: string; label: string; ph: string; apply: string; invalid: string; applied: string; appliedPct: string; claim: string };
@@ -74,12 +74,12 @@ export interface Dict extends Extra, More {
     emailQ: string; emailSub: string; emailPh: string; emailConsent: string; emailCta: string; emailErr: string; emailPrivacy: string;
   };
   offer: {
-    eyebrow: string; title: string; fragment: string; lock: string;
+    eyebrow: string; title: string;
     incTitle: string; inc: [string, string][]; chapters: string; chaptersDesc: string;
     cardTitle: string; priceNote: string; payMethods: string; cta: string; ctaNote: string; soon: string;
     ascUnknown: string; noTimeNote: string;
   };
-  teaser: { title: string; titleHouse: string; p1: string; p2House: string; p2NoTime: string; p3: string };
+  teaser: { p1: string; p3: string };
   astro: {
     signs: string[]; signIn: string[]; traits: string[]; houseTopics: string[];
     planets: Record<string, string>; asc: string;

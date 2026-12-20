@@ -26,4 +26,4 @@ export function t(lang: Lang): Dict {
   return DICTS[lang];
 }
 
-export { fill, huArticle } from './fill';
+export { fill } from './fill';

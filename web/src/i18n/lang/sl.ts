@@ -63,8 +63,6 @@ const sl: BaseDict = {
   offer: {
     eyebrow: 'Povzetek je poslan na e-pošto',
     title: 'Tvoja natalna karta je pripravljena',
-    fragment: 'Odlomek tvojega poročila',
-    lock: 'Nadaljevanje v celotnem poročilu',
     incTitle: 'Kaj vsebuje celotno poročilo',
     inc: [
       ['Sonce, Luna in ascendent', 'Podroben opis tvoje glavne trojice.'],
@@ -84,11 +82,7 @@ const sl: BaseDict = {
     noTimeNote: 'Brez ure rojstva ascendenta in hiš ne izračunamo.',
   },
   teaser: {
-    title: 'Sonce {signIn}',
-    titleHouse: 'Sonce {signIn}',
     p1: 'Sonce {signIn} opisuje nekoga, ki {trait}.',
-    p2House: 'Ta energija se v tvojem življenju najmočneje pokaže na področju: {topic}. Tam jo najlažje prepoznaš.',
-    p2NoTime: 'Kako se ta energija izraža, je odvisno od drugih planetov. Celotno poročilo pokaže, kako se povezuje z Luno in preostankom tvoje karte.',
     p3: 'Česar drugi redko opazijo: Luna {moonIn} nosi potrebe nekoga, ki {moonTrait}. Ko jih ni, se pojavi nemir, ki ga je težko poimenovati.',
   },
   astro: {

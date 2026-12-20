@@ -1,13 +1,13 @@
 import { wheelSvg } from './wheel';
 import { CUSP } from './cusp';
-import { fill, huArticle } from '../i18n/fill';
+import { fill } from '../i18n/fill';
 import { SIGN_GLYPHS } from './zodiac';
-import { fbTrack, trackInfo, sourceInfo, partnerCode } from './track';
+import { fbTrack, gaStep, trackInfo, sourceInfo, partnerCode } from './track';
 import { shareBigThree } from './share';
 import { captcha, type Captcha } from './captcha';
 
-type Step = 'date' | 'time' | 'place' | 'name' | 'focus' | 'status' | 'calc' | 'email' | 'offer' | 'upsell' | 'pdata' | 'kid' | 'sub' | 'done';
-const STEPS: Step[] = ['date', 'time', 'place', 'name', 'focus', 'status', 'calc', 'email', 'offer', 'upsell', 'pdata', 'kid', 'sub', 'done'];
+type Step = 'date' | 'time' | 'place' | 'name' | 'focus' | 'status' | 'calc' | 'quick' | 'email' | 'offer' | 'upsell' | 'pdata' | 'kid' | 'sub' | 'done';
+const STEPS: Step[] = ['date', 'time', 'place', 'name', 'focus', 'status', 'calc', 'quick', 'email', 'offer', 'upsell', 'pdata', 'kid', 'sub', 'done'];
 const QUIZ_STEPS = 6;
 const BARE: Step[] = ['upsell', 'pdata', 'kid', 'sub'];
 const NEEDS_TOKEN: Step[] = ['upsell', 'pdata', 'kid', 'sub', 'done'];
@@ -74,6 +74,7 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
 /* ---------- navigation ---------- */
 function show(step: Step, push = true) {
   current = step;
+  gaStep(`step_${step}`);
   syncWaivers();
   STEPS.forEach((s) => (sections[s].hidden = s !== step));
   const i = STEPS.indexOf(step);
@@ -98,7 +99,7 @@ function show(step: Step, push = true) {
     date: () => syncDate(), time: () => syncTime(), name: renderName, focus: renderFocus,
     // Coming back with a status already picked: offer Continue, not only a re-tap of the option.
     status: () => { $('statusDock').hidden = !state.status; },
-    calc: runCalc, email: renderEmail, offer: renderOffer, upsell: renderUpsell, pdata: renderPdata, kid: renderKid,
+    calc: runCalc, quick: renderQuick, email: renderEmail, offer: renderOffer, upsell: renderUpsell, pdata: renderPdata, kid: renderKid,
     sub: renderSub, done: renderDone,
   };
   hooks[step]?.();
@@ -364,6 +365,8 @@ function renderFocus() {
   focusCards.forEach((b) => b.setAttribute('aria-pressed', String(state.focus.includes(b.dataset.focus!))));
   $('fNext').textContent = fill(D.quiz2.focusCount, { n: state.focus.length });
   $<HTMLButtonElement>('fNext').disabled = state.focus.length === 0;
+  $('qNext').textContent = $('fNext').textContent;
+  $<HTMLButtonElement>('qNext').disabled = state.focus.length === 0;
 }
 focusCards.forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.focus!;
@@ -373,10 +376,11 @@ focusCards.forEach((b) => b.addEventListener('click', () => {
 
 /* ---------- 6 status (auto-advance) ---------- */
 const statusRows = [...document.querySelectorAll<HTMLButtonElement>('[data-status]')];
+const renderStatus = () => statusRows.forEach((r) => r.setAttribute('aria-pressed', String(r.dataset.status === state.status)));
 statusRows.forEach((b) => b.addEventListener('click', () => {
   state.status = b.dataset.status; save();
-  statusRows.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  setTimeout(() => go(1), 250);
+  renderStatus();
+  if (current === 'status') setTimeout(() => go(1), 250);
 }));
 
 /* ---------- 7 calculating ---------- */
@@ -449,6 +453,28 @@ $('calcGo').addEventListener('click', () => {
   show('email');
 });
 
+/* ---------- 7b short questions (from a free calculator) ---------- */
+const qName = $<HTMLInputElement>('qName');
+function renderQuick() {
+  if (!state.chart) { show('date'); return; }
+  $('qSummary').textContent = fmtBirth();
+  qName.value = state.name ?? '';
+  renderFocus(); renderStatus();
+}
+qName.addEventListener('input', () => {
+  state.name = nInput.value = qName.value.trim(); save();
+  if (state.name) { qName.setAttribute('aria-invalid', 'false'); $('qNameErr').hidden = true; }
+});
+// Changed birth data needs a new chart, so that way goes through the whole quiz.
+$('qEdit').addEventListener('click', () => show('date'));
+$('qNext').addEventListener('click', () => {
+  const ok = !!state.name;
+  qName.setAttribute('aria-invalid', String(!ok));
+  $('qNameErr').hidden = ok;
+  if (!ok) { qName.focus(); return; }
+  show('email');
+});
+
 /* ---------- 8 email ---------- */
 let eCap: Captcha | undefined;
 function renderEmail() {
@@ -493,25 +519,29 @@ $('eForm').addEventListener('submit', async (e) => {
 $('eInput').addEventListener('input', () => { $('eErr').hidden = true; $('eInput').setAttribute('aria-invalid', 'false'); });
 
 /* ---------- 9 offer ---------- */
+// What the report answers: Sun against Moon, then one question for each chosen area with the planets it rests on.
+const Q_PLANETS: Record<string, [string, string]> = { love: ['venus', 'moon'], career: ['mars', 'saturn'], money: ['venus', 'saturn'], growth: ['moon', 'saturn'] };
+function renderQuestions(c: Chart) {
+  const A = D.astro, W = D.path;
+  const at = (id: string) => c.planets.find((p) => p.id === id)!.signIndex;
+  const placed = (...ids: string[]) => ids.map((id) => `${A.planets[id]} ${A.signIn[at(id)]}`).join(' · ');
+  const sun = at('sun'), moon = at('moon');
+  const rows = [[sun === moon ? W.qSame : fill(W.qBoth, { signIn: A.signIn[sun], moonIn: A.signIn[moon] }), placed('sun', 'moon')],
+    ...state.focus.filter((f) => Q_PLANETS[f]).map((f) => [W.q[f], placed(...Q_PLANETS[f])])];
+  $('oQs').replaceChildren(...rows.map(([q, facts]) => {
+    const li = el('li');
+    li.append(el('p', '', q), el('small', '', facts));
+    return li;
+  }));
+}
 function renderOffer() {
   const c = state.chart;
   if (!c) { show('date'); return; }
-  const A = D.astro, T = D.teaser;
-  const sun = c.planets[0], moon = c.planets[1];
   $('oWho').textContent = who();
   chipsInto($('oChips'), c);
   $('oShare').hidden = false;
   $('oNoTime').hidden = c.timeKnown;
-  const vars = {
-    signIn: A.signIn[sun.signIndex], trait: A.traits[sun.signIndex],
-    house: sun.house ?? '', topic: sun.house ? A.houseTopics[sun.house - 1] : '',
-    houseArt: sun.house ? huArticle(sun.house) : '',
-    moonIn: A.signIn[moon.signIndex], moonTrait: A.traits[moon.signIndex],
-  };
-  $('oTitle').textContent = fill(sun.house ? T.titleHouse : T.title, vars);
-  $('oP1').textContent = fill(T.p1, vars);
-  $('oP2').textContent = fill(sun.house ? T.p2House : T.p2NoTime, vars);
-  $('oP3').textContent = fill(T.p3, vars);
+  renderQuestions(c);
   document.querySelectorAll<HTMLElement>('[data-incs]').forEach((box) => {
     box.querySelector('[data-chapters]')?.remove();
     if (!state.focus.length) return;
@@ -591,12 +621,17 @@ function consented(id: string): boolean {
   const c = $<HTMLInputElement>(id);
   const box = $(`${id}Box`);
   box.classList.toggle('err', !c.checked);
+  c.setAttribute('aria-invalid', String(!c.checked));
+  $(`${id}Err`).hidden = c.checked;
   if (!c.checked) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
   return true;
 }
 const waiverBoxes = ['wOffer', 'wUp', 'wKid', 'wSub'];
 function syncWaivers() { waiverBoxes.forEach((id) => { $(`${id}Box`).hidden = !!state.coupon || (id === 'wOffer' && !!state.gift); }); }
-waiverBoxes.forEach((id) => $<HTMLInputElement>(id).addEventListener('change', () => $(`${id}Box`).classList.remove('err')));
+waiverBoxes.forEach((id) => $<HTMLInputElement>(id).addEventListener('change', (e) => {
+  if (!(e.target as HTMLInputElement).checked) return;
+  $(`${id}Box`).classList.remove('err'); $(`${id}Err`).hidden = true; (e.target as HTMLElement).removeAttribute('aria-invalid');
+}));
 /** Leave for Stripe Checkout; the state stays in sessionStorage for the way back (?paid=...). */
 function toCheckout(url: string, value?: string) {
   save();
@@ -845,10 +880,10 @@ function restore() {
     nextOf('place')!.disabled = false;
   }
   if (state.name) nInput.value = state.name;
-  statusRows.forEach((r) => r.setAttribute('aria-pressed', String(r.dataset.status === state.status)));
+  renderStatus();
   const hash = location.hash.slice(1) as Step;
   const ok = STEPS.includes(hash) && hash !== 'calc'
-    && (!['email', 'offer'].includes(hash) || !!state.chart)
+    && (!['quick', 'email', 'offer'].includes(hash) || !!state.chart)
     && (!NEEDS_TOKEN.includes(hash) || !!state.token);
   const start: Step = ok ? hash : 'date';
   history.replaceState({ step: start }, '', `#${start}`);

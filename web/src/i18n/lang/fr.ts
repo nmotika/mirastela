@@ -63,8 +63,6 @@ const fr: BaseDict = {
   offer: {
     eyebrow: 'Résumé envoyé à ton adresse e-mail',
     title: 'Ton thème astral est prêt',
-    fragment: 'Un extrait de ton rapport',
-    lock: 'La suite dans le rapport complet',
     incTitle: 'Ce que contient le rapport complet',
     inc: [
       ['Soleil, Lune et Ascendant', 'Une lecture détaillée de ton trio principal.'],
@@ -84,11 +82,7 @@ const fr: BaseDict = {
     noTimeNote: 'Sans heure de naissance, l’Ascendant et les maisons ne sont pas calculés.',
   },
   teaser: {
-    title: 'Soleil {signIn}',
-    titleHouse: 'Soleil {signIn}',
     p1: 'Le Soleil {signIn} décrit quelqu’un qui {trait}.',
-    p2House: 'Dans ta vie, cette énergie se voit surtout dans le domaine {topic}. C’est là que tu la reconnaîtras le plus facilement.',
-    p2NoTime: 'La façon dont cette énergie s’exprime dépend des autres planètes. Le rapport complet montre comment elle se relie à ta Lune et au reste de ton thème.',
     p3: 'Ce que les autres voient rarement : la Lune {moonIn} porte les besoins de quelqu’un qui {moonTrait}. Quand ils manquent, une inquiétude difficile à nommer s’installe.',
   },
   astro: {

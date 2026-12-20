@@ -1,7 +1,6 @@
 import type { BaseDict } from '../types';
 
 // VÁZLAT: indulás előtt anyanyelvi lektor nézze át.
-// A {houseArt} helyére a vagy az kerül a ház száma szerint (az 1., az 5., a 2. …).
 const hu: BaseDict = {
   meta: {
     title: 'Mirastela · A születési képleted',
@@ -64,8 +63,6 @@ const hu: BaseDict = {
   offer: {
     eyebrow: 'Az összefoglalót elküldtük e-mailben',
     title: 'Elkészült a születési képleted',
-    fragment: 'Részlet a jelentésedből',
-    lock: 'Folytatás a teljes jelentésben',
     incTitle: 'Mit tartalmaz a teljes jelentés',
     inc: [
       ['Nap, Hold és aszcendens', 'A három legfontosabb elem részletes leírása.'],
@@ -85,11 +82,7 @@ const hu: BaseDict = {
     noTimeNote: 'Születési idő nélkül az aszcendenst és a házakat nem számoljuk.',
   },
   teaser: {
-    title: 'Nap {signIn}',
-    titleHouse: 'Nap {signIn}',
     p1: '{SignIn} álló Nap olyan embert ír le, aki {trait}.',
-    p2House: 'Ez az energia az életedben ezen a területen látszik a legerősebben: {topic}. Itt ismered fel a legkönnyebben.',
-    p2NoTime: 'Hogy ez az energia hogyan jelenik meg, a többi bolygón múlik. A teljes jelentés megmutatja, hogyan kapcsolódik a Holdhoz és a képleted többi részéhez.',
     p3: 'Amit mások ritkán látnak: {moonIn} álló Hold olyan ember igényeit hordozza, aki {moonTrait}. Ha ezek hiányoznak, nehezen megnevezhető nyugtalanság jelenik meg.',
   },
   astro: {

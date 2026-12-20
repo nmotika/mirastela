@@ -62,8 +62,6 @@ const hr: BaseDict = {
   offer: {
     eyebrow: 'Sažetak je poslan na e-mail',
     title: 'Tvoja natalna karta je spremna',
-    fragment: 'Ulomak tvog izvještaja',
-    lock: 'Nastavak u cijelom izvještaju',
     incTitle: 'Što sadrži cijeli izvještaj',
     inc: [
       ['Sunce, Mjesec i podznak', 'Detaljan opis tvoje glavne trojke.'],
@@ -83,11 +81,7 @@ const hr: BaseDict = {
     noTimeNote: 'Bez vremena rođenja ne računamo podznak i kuće.',
   },
   teaser: {
-    title: 'Sunce {signIn}',
-    titleHouse: 'Sunce {signIn}',
     p1: 'Sunce {signIn} opisuje nekoga tko {trait}.',
-    p2House: 'Ta se energija u tvom životu najjače vidi u području {topic}. Tu ćeš je najlakše prepoznati.',
-    p2NoTime: 'Kako se ta energija izražava, ovisi o ostalim planetima. Cijeli izvještaj pokazuje kako se povezuje s Mjesecom i ostatkom tvoje karte.',
     p3: 'Ono što drugi rijetko vide: Mjesec {moonIn} nosi potrebe nekoga tko {moonTrait}. Kad tih potreba nema, javlja se nemir koji je teško imenovati.',
   },
   astro: {

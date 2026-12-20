@@ -63,8 +63,6 @@ const ro: BaseDict = {
   offer: {
     eyebrow: 'Rezumatul a fost trimis pe e-mail',
     title: 'Harta ta natală este gata',
-    fragment: 'Fragment din raportul tău',
-    lock: 'Continuarea în raportul complet',
     incTitle: 'Ce conține raportul complet',
     inc: [
       ['Soarele, Luna și ascendentul', 'O descriere detaliată a celor trei elemente principale.'],
@@ -84,11 +82,7 @@ const ro: BaseDict = {
     noTimeNote: 'Fără ora nașterii, ascendentul și casele nu se calculează.',
   },
   teaser: {
-    title: 'Soarele {signIn}',
-    titleHouse: 'Soarele {signIn}',
     p1: 'Soarele {signIn} descrie pe cineva care {trait}.',
-    p2House: 'Această energie se vede cel mai puternic în viața ta în domeniul: {topic}. Acolo o recunoști cel mai ușor.',
-    p2NoTime: 'Felul în care se exprimă această energie depinde de celelalte planete. Raportul complet arată cum se leagă de Lună și de restul hărții tale.',
     p3: 'Ce alții observă rar: Luna {moonIn} aduce nevoile cuiva care {moonTrait}. Când lipsesc, apare o neliniște greu de numit.',
   },
   astro: {

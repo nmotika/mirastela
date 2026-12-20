@@ -122,7 +122,7 @@ Task: a natal chart report, about 2,300 to 2,700 words of main text (the "> " li
 Sections, in this order (headings in plain {LANG_NAME[lang]}, about the reader's life, not about planets; for example "Who you are" rather than "The Sun"):
 1. In short (no astrological terms).
 2. Who you are at the core (based on the Sun).
-3. What you need emotionally (the Moon).
+3. What you need emotionally (the Moon), and where this need supports the core from section 2 or pulls against it.
 {'4. How others see you at first (the Ascendant).' if chart['timeKnown'] else '4. (skip: birth time unknown, no Ascendant)'}
 5. How you think and talk (Mercury).
 6. Love and what you value (Venus).
@@ -130,7 +130,7 @@ Sections, in this order (headings in plain {LANG_NAME[lang]}, about the reader's
 8. Growth and responsibility (Jupiter and Saturn), short.
 9. Your biggest talent and your biggest inner tension (from the two most important aspects).
 10. Strengths and blind spots: two short bullet lists (5 strengths, 4 blind spots), each bullet one plain sentence.
-11. One chapter for each focus area the reader chose: {focus_txt}. The fullest chapters of the report, 250 to 350 words each: how it typically plays out in everyday life, what helps, what to avoid, one small exercise.
+11. One chapter for each focus area the reader chose: {focus_txt}. The fullest chapters of the report, 250 to 350 words each: how it typically plays out in everyday life, what helps, what to avoid, one small exercise. Our offer promises these answers, so give them: love: how they love, what helps and what creates distance in a relationship; career: the kind of work and rhythm that suits them and what drains them; money: their attitude to money, what helps, what to watch out for (no financial advice); growth: one habit that helps and one that pulls them back.
 12. Three concrete, kind suggestions.
 13. Glossary of terms.
 

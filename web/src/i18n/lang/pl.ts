@@ -62,8 +62,6 @@ const pl: BaseDict = {
   offer: {
     eyebrow: 'Podsumowanie wysłane na e-mail',
     title: 'Twój kosmogram jest gotowy',
-    fragment: 'Fragment Twojego raportu',
-    lock: 'Ciąg dalszy w pełnym raporcie',
     incTitle: 'Co zawiera pełny raport',
     inc: [
       ['Słońce, Księżyc i Ascendent', 'Szczegółowy opis Twojej głównej trójki.'],
@@ -83,11 +81,7 @@ const pl: BaseDict = {
     noTimeNote: 'Bez godziny urodzenia: Ascendent i domy nie są obliczane.',
   },
   teaser: {
-    title: 'Słońce {signIn}',
-    titleHouse: 'Słońce {signIn}',
     p1: 'Słońce {signIn} opisuje kogoś, kto {trait}.',
-    p2House: 'Tę energię najmocniej widać w Twoim życiu w sprawach {topic}. Tam najłatwiej ją rozpoznasz.',
-    p2NoTime: 'To, jak ta energia się wyraża, zależy od pozostałych planet. Pełny raport pokazuje, jak łączy się ona z Księżycem i resztą Twojego kosmogramu.',
     p3: 'Czego inni rzadko się domyślają: Księżyc {moonIn} niesie potrzeby kogoś, kto {moonTrait}. Gdy ich brakuje, pojawia się niepokój, który trudno nazwać.',
   },
   astro: {

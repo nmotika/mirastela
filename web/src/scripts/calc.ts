@@ -3,6 +3,7 @@
 import { SIGN_GLYPHS } from './zodiac';
 import { fill } from '../i18n/fill';
 import { natalNodes, type FullChart } from './natal';
+import { gaStep } from './track';
 
 interface City { id: number; name: string; country: string; countryName: string; tz: string }
 
@@ -18,6 +19,7 @@ function init(cfg: any) {
   const err = $('cErr');
   let city: City | null = null;
   let timer = 0;
+  let result: { date: string; time: string | null; city: City; chart: FullChart } | null = null;
   const regionNames = (() => { try { return new Intl.DisplayNames([document.documentElement.lang], { type: 'region' }); } catch { return null; } })();
   const label = (c: City) => `${c.name}, ${regionNames?.of(c.country) ?? c.countryName}`;
 
@@ -50,6 +52,37 @@ function init(cfg: any) {
     if (t.disabled) t.value = '';
   });
 
+  /** On to the report: the funnel gets the birth data and the chart (same tab, same storage it uses itself),
+   *  so it opens on the short questions and nothing is typed or calculated twice. */
+  function handOver(a: HTMLAnchorElement) {
+    a.addEventListener('click', () => {
+      if (!result) return;
+      gaStep('chart_cta_click');
+      const key = 'mirastela-funnel';
+      try {
+        const old = JSON.parse(sessionStorage.getItem(key) ?? '{}');
+        sessionStorage.setItem(key, JSON.stringify({ focus: old.focus ?? [], name: old.name, status: old.status, email: old.email, disc: old.disc, ...result }));
+        a.href = `${cfg.start}#quick`;
+      } catch { /* storage blocked: the full quiz */ }
+    });
+    return a;
+  }
+  function button() {
+    const a = document.createElement('a');
+    a.className = 'btn'; a.href = cfg.start; a.textContent = cfg.card.btn;
+    return handOver(a);
+  }
+  function card() {
+    const box = document.createElement('aside');
+    box.className = 'rcard';
+    for (const [tag, cls, text] of [['h2', 'sf', cfg.card.h], ['p', '', cfg.card.text], ['p', 'rprice', cfg.card.price]]) {
+      const n = document.createElement(tag); n.className = cls; n.textContent = text; box.append(n);
+    }
+    box.append(button());
+    return box;
+  }
+  document.querySelectorAll<HTMLAnchorElement>('.pcta .btn').forEach(handOver);
+
   function item(glyph: string, title: string, value: string, text: string) {
     const el = document.createElement('div');
     el.className = 'ci';
@@ -67,33 +100,30 @@ function init(cfg: any) {
     const noTime = $<HTMLInputElement>('cNoTime').checked;
     const time = noTime ? null : ($<HTMLInputElement>('cTime').value || null);
     if (!date) { $('cDate').focus(); return; }
-    if (!city) { showErr(S.placeErr); place.focus(); return; }
+    const where = city;
+    if (!where) { showErr(S.placeErr); place.focus(); return; }
     showErr('');
     const btn = $<HTMLButtonElement>('cGo');
     btn.disabled = true;
     try {
-      const res = await fetch('/api/chart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, time, cityId: city.id }) });
+      const res = await fetch('/api/chart', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, time, cityId: where.id }) });
       if (!res.ok) throw new Error(String(res.status));
       const c: FullChart = await res.json();
+      result = { date, time, city: where, chart: c };
+      gaStep('chart_calculated');
       const A = cfg.astro;
       const sun = c.planets.find((p) => p.id === 'sun')!.signIndex;
       const moon = c.planets.find((p) => p.id === 'moon')!.signIndex;
       const out = $('cRes');
       const sunItem = item(SIGN_GLYPHS[sun], S.sun, A.signs[sun], fill(cfg.p1, { signIn: A.signIn[sun], trait: A.traits[sun] }));
       // On the Moon sign page the Moon comes first, with a short reading of the Moon in that sign.
-      const nodes: HTMLElement[] = cfg.mode === 'natal' ? natalNodes(c, cfg, item) : cfg.mode === 'moon'
+      const nodes: HTMLElement[] = cfg.mode === 'natal' ? natalNodes(c, cfg, item, card()) : cfg.mode === 'moon'
         ? [item(SIGN_GLYPHS[moon], S.moon, A.signs[moon], `${S.explain.moon} ${fill(cfg.p3, { moonIn: A.signIn[moon], moonTrait: A.traits[moon] })}`), sunItem]
         : [sunItem, item(SIGN_GLYPHS[moon], S.moon, A.signs[moon], S.explain.moon)];
       if (cfg.mode !== 'natal' && c.timeKnown && c.angles) nodes.push(item(SIGN_GLYPHS[c.angles.asc.signIndex], S.asc, A.signs[c.angles.asc.signIndex], S.explain.asc));
       const notes = c.timeKnown ? [] : [S.ascNeedsTime, S.moonUnsure];
       for (const n of notes) { const p = document.createElement('p'); p.className = 'note'; p.textContent = n; nodes.push(p); }
-      const go = document.createElement('a');
-      go.className = 'btn'; go.href = cfg.start; go.textContent = cfg.natal?.cta ?? document.querySelector('.pcta .btn')?.textContent ?? 'Start';
-      go.addEventListener('click', () => {
-        // Hand the birth data over to the funnel (same tab, same storage it uses itself).
-        try { sessionStorage.setItem('mirastela-funnel', JSON.stringify({ focus: [], date, time, city })); } catch { /* ignore */ }
-      });
-      nodes.push(go);
+      nodes.push(cfg.mode === 'natal' ? button() : card()); // the long natal result has the card under the wheel
       out.replaceChildren(...nodes);
       out.hidden = false;
       const example = document.getElementById('natalExample');

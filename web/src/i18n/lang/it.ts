@@ -63,8 +63,6 @@ const it: BaseDict = {
   offer: {
     eyebrow: 'Riassunto inviato alla tua email',
     title: 'Il tuo tema natale è pronto',
-    fragment: 'Un estratto dal tuo report',
-    lock: 'Continua nel report completo',
     incTitle: 'Che cosa contiene il report completo',
     inc: [
       ['Sole, Luna e Ascendente', 'Una lettura dettagliata dei tuoi tre elementi principali.'],
@@ -84,11 +82,7 @@ const it: BaseDict = {
     noTimeNote: 'Senza l’ora di nascita, Ascendente e case non vengono calcolati.',
   },
   teaser: {
-    title: 'Sole {signIn}',
-    titleHouse: 'Sole {signIn}',
     p1: 'Il Sole {signIn} descrive una persona che {trait}.',
-    p2House: 'Nella tua vita questa energia si vede soprattutto nell’area di {topic}. È lì che la riconosci più facilmente.',
-    p2NoTime: 'Il modo in cui si manifesta questa energia dipende dagli altri pianeti. Il report completo mostra come si collega alla tua Luna e al resto del tuo tema.',
     p3: 'Quello che gli altri vedono di rado: la Luna {moonIn} porta i bisogni di chi {moonTrait}. Quando mancano, arriva un’inquietudine difficile da nominare.',
   },
   astro: {

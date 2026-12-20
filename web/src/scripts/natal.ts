@@ -19,7 +19,8 @@ function el(tag: string, cls = '', text = ''): HTMLElement {
   return n;
 }
 
-export function natalNodes(c: FullChart, cfg: any, item: (g: string, t: string, v: string, x: string) => HTMLElement): HTMLElement[] {
+/** card: the offer of the full report, placed right under the wheel. */
+export function natalNodes(c: FullChart, cfg: any, item: (g: string, t: string, v: string, x: string) => HTMLElement, card: HTMLElement): HTMLElement[] {
   const N = cfg.natal, A = cfg.astro;
   const timed = c.timeKnown && !!c.angles;
   const degrees = (p: { deg: number; min: number }) => `${p.deg}°${String(p.min).padStart(2, '0')}′`;
@@ -63,7 +64,7 @@ export function natalNodes(c: FullChart, cfg: any, item: (g: string, t: string, 
 
   // Closest aspects; those between two slow planets are shared by a whole generation.
   const asp = c.aspects.filter((a) => !(SLOW.includes(a.a) && SLOW.includes(a.b))).slice(0, 8);
-  const out = [el('h2', 'sf', N.wheel), wheel, table, ...reading];
+  const out = [el('h2', 'sf', N.wheel), wheel, card, table, ...reading];
   if (asp.length) {
     const ul = el('ul', 'nasp');
     for (const a of asp) ul.append(el('li', '', `${cfg.planets[a.a]} – ${cfg.planets[a.b]}: ${N.aspect[a.type]} (${a.orb.toFixed(1).replace('.', ',')}°)`));

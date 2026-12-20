@@ -62,8 +62,6 @@ const en: BaseDict = {
   offer: {
     eyebrow: 'Summary sent to your email',
     title: 'Your natal chart is ready',
-    fragment: 'An excerpt from your report',
-    lock: 'Continued in the full report',
     incTitle: 'What the full report includes',
     inc: [
       ['Sun, Moon and Ascendant', 'A detailed reading of your big three.'],
@@ -83,11 +81,7 @@ const en: BaseDict = {
     noTimeNote: 'Without a birth time, the Ascendant and houses are not calculated.',
   },
   teaser: {
-    title: 'Sun {signIn}',
-    titleHouse: 'Sun {signIn}',
     p1: 'The Sun {signIn} describes someone who {trait}.',
-    p2House: 'In your life this energy shows most clearly in the area of {topic}. That is where you will recognise it most easily.',
-    p2NoTime: 'How this energy shows up depends on the other planets. The full report shows how it connects with your Moon and the rest of your chart.',
     p3: 'What others rarely see: the Moon {moonIn} carries the needs of someone who {moonTrait}. When they go unmet, a restlessness sets in that is hard to name.',
   },
   astro: {

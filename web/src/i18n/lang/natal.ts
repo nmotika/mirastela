@@ -16,7 +16,7 @@ export interface Natal {
   ui: {
     btn: string; wheel: string; positions: string; planet: string; sign: string; house: string; retro: string;
     readingH: string; aspectsH: string; aspect: Record<string, string>; role: Record<string, string>;
-    acts: string; ascActs: string; inHouse: string; cta: string;
+    acts: string; ascActs: string; inHouse: string;
   };
 }
 
@@ -67,7 +67,6 @@ export const NATAL: Partial<Record<Lang, Natal>> = {
       aspect: { conjunction: 'konjunkcija', opposition: 'opozicija', trine: 'trigon', square: 'kvadrat', sextile: 'sekstil' },
       role: { moon: 'Tvoji osjećaji i ono što ti treba da se osjećaš sigurno.', mercury: 'Kako razmišljaš, učiš i razgovaraš.', venus: 'Kako voliš, što te privlači i što ti prija.', mars: 'Kako djeluješ i dolaziš do onoga što želiš.', asc: 'Prvi dojam koji ostavljaš i način na koji ulaziš u nove situacije.' },
       acts: '{planet} {signIn} ovdje nalikuje nekome tko {trait}.', ascActs: 'Uz podznak {signIn} na prvi pogled ostavljaš dojam nekoga tko {trait}.', inHouse: 'Najviše se vidi u području {topic} ({n}. kuća).',
-      cta: 'Nastavi prema osobnom izvještaju',
     },
   },
   pl: {
@@ -116,7 +115,6 @@ export const NATAL: Partial<Record<Lang, Natal>> = {
       aspect: { conjunction: 'koniunkcja', opposition: 'opozycja', trine: 'trygon', square: 'kwadratura', sextile: 'sekstyl' },
       role: { moon: 'Twoje emocje i to, czego potrzebujesz, aby czuć się bezpiecznie.', mercury: 'Jak myślisz, uczysz się i rozmawiasz.', venus: 'Jak kochasz, co Cię pociąga i co sprawia Ci przyjemność.', mars: 'Jak działasz i dążysz do tego, czego chcesz.', asc: 'Pierwsze wrażenie, jakie robisz, i sposób, w jaki wchodzisz w nowe sytuacje.' },
       acts: '{planet} {signIn} przypomina tu kogoś, kto {trait}.', ascActs: 'Z ascendentem {signIn} na pierwszy rzut oka sprawiasz wrażenie kogoś, kto {trait}.', inHouse: 'Najmocniej widać to w sprawach {topic} ({n}. dom).',
-      cta: 'Przejdź do osobistego raportu',
     },
   },
 };

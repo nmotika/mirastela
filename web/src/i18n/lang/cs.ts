@@ -63,8 +63,6 @@ const cs: BaseDict = {
   offer: {
     eyebrow: 'Shrnutí odesláno na e-mail',
     title: 'Tvůj natální horoskop je hotový',
-    fragment: 'Úryvek z tvé zprávy',
-    lock: 'Pokračování v celé zprávě',
     incTitle: 'Co obsahuje celá zpráva',
     inc: [
       ['Slunce, Měsíc a ascendent', 'Podrobný popis tvé hlavní trojice.'],
@@ -84,11 +82,7 @@ const cs: BaseDict = {
     noTimeNote: 'Bez času narození ascendent a domy nepočítáme.',
   },
   teaser: {
-    title: 'Slunce {signIn}',
-    titleHouse: 'Slunce {signIn}',
     p1: 'Slunce {signIn} popisuje někoho, kdo {trait}.',
-    p2House: 'Tahle energie se v tvém životě nejvíc projevuje v oblasti: {topic}. Tam ji nejsnáz poznáš.',
-    p2NoTime: 'Jak se tato energie projevuje, závisí na ostatních planetách. Celá zpráva ukáže, jak se propojuje s Měsícem a zbytkem tvého horoskopu.',
     p3: 'Co ostatní vidí jen zřídka: Měsíc {moonIn} nese potřeby někoho, kdo {moonTrait}. Když chybějí, přichází neklid, který se těžko pojmenovává.',
   },
   astro: {
