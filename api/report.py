@@ -113,11 +113,40 @@ def _age_note(age: int | None, who: str = "The reader") -> str:
     return f"{who} is {age} years old.\n"
 
 
+# What each focus chapter must answer. The offer on the site promises these answers (web/src/i18n/lang/path.ts).
+FOCUS_ANSWERS = {
+    "love": "how they love and show affection, what helps them in a relationship, what creates distance",
+    "career": "the kind of work and daily rhythm that suits them, how they work with others, what drains them",
+    "money": "their attitude to money, what helps them, what to watch out for (no financial advice, no amounts or percentages)",
+    "growth": "one habit that helps them grow, one habit that pulls them back, how to notice and change it",
+}
+
+
+def _focus_chapters(focus: list[str]) -> str:
+    """One numbered brief per chosen area. A range in the middle of a long list gave chapters of half the length,
+    so every chapter gets its own parts with their own length."""
+    briefs = "\n".join(f"   - {FOCUS_EN[f]}: {FOCUS_ANSWERS[f]}." for f in focus)
+    return f"""11. One separate chapter for each area the reader chose, in this order:
+{briefs}
+   These chapters are what the reader paid for, so they are by far the longest in the report. The limit of 1 to 3 short paragraphs does not apply to them. Aim for about 400 words of main text in EACH of them; never fewer than 300. Build each one from these parts, and keep the number of sentences:
+   a) the bold opening sentence;
+   b) a first everyday situation, 5 to 6 sentences: what happens, what the reader does, what they feel and how others take it;
+   c) a second, clearly different situation, 5 to 6 sentences, showing the other side of the same tendency;
+   d) what helps, 5 to 6 sentences: why it helps this reader, something they can do this week and the words they could say;
+   e) what to avoid, 5 to 6 sentences: how to recognise the pattern, what it leads to and what to do instead;
+   f) one small exercise, 4 to 5 sentences: the steps, how often, and what they will notice after a while;
+   g) the "> " line.
+   Each part is its own paragraph. Open both situations with the scene itself (when, where, who); never announce them ("situation", "example", "imagine") and never number them.
+   Use chart facts and situations that fit this area and were not already described in sections 2 to 9. Never fill the length with repetition or general advice that would fit anyone."""
+
+
 def prompt_natal(lang: str, name: str, chart: dict, focus: list[str], balance: dict, age: int | None = None) -> str:
-    focus_txt = ", ".join(focus) or "general"
+    focus = list(dict.fromkeys(f for f in focus if f in FOCUS_EN)) or ["growth"]
+    areas = len(focus)
+    low, high = 1300 + 350 * areas, 1500 + 420 * areas
     return f"""{_header(lang, name)}
 {_layered(lang)}{_age_note(age)}
-Task: a natal chart report, about 2,300 to 2,700 words of main text (the "> " lines and the glossary come on top). Length must come from concrete, useful content (everyday situations, examples, practical tips), never from repetition or filler.
+Task: a natal chart report, about {low:,} to {high:,} words of main text (the "> " lines and the glossary come on top). Length must come from concrete, useful content (everyday situations, examples, practical tips), never from repetition or filler.
 
 Sections, in this order (headings in plain {LANG_NAME[lang]}, about the reader's life, not about planets; for example "Who you are" rather than "The Sun"):
 1. In short (no astrological terms).
@@ -130,9 +159,12 @@ Sections, in this order (headings in plain {LANG_NAME[lang]}, about the reader's
 8. Growth and responsibility (Jupiter and Saturn), short.
 9. Your biggest talent and your biggest inner tension (from the two most important aspects).
 10. Strengths and blind spots: two short bullet lists (5 strengths, 4 blind spots), each bullet one plain sentence.
-11. One chapter for each focus area the reader chose: {focus_txt}. The fullest chapters of the report, 250 to 350 words each: how it typically plays out in everyday life, what helps, what to avoid, one small exercise. Our offer promises these answers, so give them: love: how they love, what helps and what creates distance in a relationship; career: the kind of work and rhythm that suits them and what drains them; money: their attitude to money, what helps, what to watch out for (no financial advice); growth: one habit that helps and one that pulls them back.
+{_focus_chapters(focus)}
 12. Three concrete, kind suggestions.
 13. Glossary of terms.
+
+Sections 2 to 9 have 100 to 150 words of main text each, whatever the number of chapters in point 11.
+Before you answer, silently check every chapter from point 11: if a part has fewer sentences than asked, add a concrete detail, an example or a more precise tip to it.
 
 Chart facts (tropical zodiac, Placidus houses):
 {_fmt_planets(chart)}
